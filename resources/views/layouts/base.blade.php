@@ -138,11 +138,14 @@ header nav a.active { color: #f1a51e !important; }
   z-index: 1;
   pointer-events: none;
 }
-/* HTML content (subtext + button) anchored to bottom-left of banner */
+/* HTML content (subtext + button) anchored to bottom-left of banner.
+   bottom/left use % (not px) so the offset stays proportional to the banner's own height —
+   the banner height now varies continuously (aspect-ratio locked), and a fixed px offset
+   would drift into the image's baked-in tagline text at in-between (laptop) heights. */
 .slide-inner .header-text {
   top: auto !important;
-  bottom: 50px !important;
-  left: 60px !important;
+  bottom: 14% !important;
+  left: 4% !important;
   transform: none !important;
   width: 55% !important;
   z-index: 10 !important;
@@ -150,10 +153,14 @@ header nav a.active { color: #f1a51e !important; }
 /* Mobile: the header nav is absolutely positioned over the top ~110px of the banner (by
    design, for the transparent-until-scroll effect) — pure aspect-ratio makes the banner so
    short on phones that the header would cover almost all of it. A floor keeps enough of the
-   banner visible below the header (still far less cropping than the old fixed 380px height). */
+   banner visible below the header. Nav arrows are hidden — swipe/autoplay covers navigation
+   and the arrows had nowhere sensible to sit on such a short banner. */
 @media (max-width: 767px) {
   .swiper-container {
-    min-height: 300px !important;
+    min-height: 380px !important;
+  }
+  .swiper-button-next, .swiper-button-prev {
+    display: none !important;
   }
   .slide-inner .header-text {
     width: 90% !important;
