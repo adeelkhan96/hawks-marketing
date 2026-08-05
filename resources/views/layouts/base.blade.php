@@ -186,16 +186,20 @@ header nav a.active { color: #f1a51e !important; }
   .services-grid-section { padding: 50px 0 !important; }
 }
 
-/* --- Mobile: header was a tall solid bar (110px, logo line-height 120px) — shrink it to a
-   slim hamburger-only bar so it doesn't dominate the screen above the banner. --- */
+/* --- Mobile: nav should be just the hamburger icon, nothing else — no logo, no bar
+   background. Header shrinks to a slim transparent strip with only the trigger visible. --- */
 @media (max-width: 767px) {
-  .header-area { height: 64px !important; }
-  .header-area .main-nav { min-height: 64px !important; }
-  .header-area .main-nav .logo,
-  .background-header .main-nav .logo { line-height: 64px !important; }
-  .header-area .main-nav .logo img { max-height: 34px !important; width: auto !important; }
+  .header-area,
+  .background-header {
+    height: 56px !important;
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  .header-area .main-nav { min-height: 56px !important; }
+  .header-area .main-nav .logo { display: none !important; }
   .header-area .main-nav .menu-trigger,
-  .background-header .main-nav .menu-trigger { top: 12px !important; }
+  .background-header .main-nav .menu-trigger { top: 8px !important; }
 }
 
 /* --- Home: Partners / Client Logos --- */
