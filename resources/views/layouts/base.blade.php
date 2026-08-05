@@ -159,6 +159,9 @@ header nav a.active { color: #f1a51e !important; }
   .services-grid-section { padding: 50px 0 !important; }
 }
 
+/* --- Home: Partners / Client Logos --- */
+.partners { margin-top: 0 !important; }
+
 /* --- Home: Services Grid --- */
 .services-grid-section {
   background: #212741 !important;

@@ -467,8 +467,12 @@
   @endif
 
   @php $companies = \App\Models\Company::where('active', true)->orderBy('sort_order')->orderBy('id')->get(); @endphp
-  <section class="partners" style="padding:50px 0;">
+  <section class="partners" style="background:#212741;margin-top:0;padding:55px 0 65px;">
     <div class="container">
+      <div class="text-center mb-4">
+        <p style="color:#f1a51e;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">Trusted By</p>
+        <h4 style="color:#fff;font-size:22px;font-weight:700;margin:0;">Our Clients</h4>
+      </div>
       <div class="owl-carousel owl-clients">
         @if($companies->isNotEmpty())
           @foreach($companies as $company)
