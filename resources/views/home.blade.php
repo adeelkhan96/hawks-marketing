@@ -81,7 +81,6 @@
       <div class="row">
         <div class="col-lg-6 offset-lg-3">
           <div class="section-heading">
-            <h6>SERVICES</h6>
             <h4>Our Services</h4>
           </div>
         </div>
@@ -468,23 +467,21 @@
   @endif
 
   @php $companies = \App\Models\Company::where('active', true)->orderBy('sort_order')->orderBy('id')->get(); @endphp
-  <section class="partners">
+  <section class="partners" style="padding:50px 0;">
     <div class="container">
-      <div class="row">
+      <div class="owl-carousel owl-clients">
         @if($companies->isNotEmpty())
           @foreach($companies as $company)
-          <div class="col-lg-2 col-sm-4 col-6">
-            <div class="item">
-              <img src="{{ asset($company->logo) }}" alt="{{ $company->name }}">
-            </div>
+          <div class="item text-center">
+            <img src="{{ asset($company->logo) }}" alt="{{ $company->name }}"
+                 style="max-height:90px;width:auto;max-width:180px;margin:0 auto;display:block;object-fit:contain;opacity:.85;transition:opacity .3s;">
           </div>
           @endforeach
         @else
           @for($i = 0; $i < 6; $i++)
-          <div class="col-lg-2 col-sm-4 col-6">
-            <div class="item">
-              <img src="{{ asset('assets/images/client-01.png') }}" alt="">
-            </div>
+          <div class="item text-center">
+            <img src="{{ asset('assets/images/client-01.png') }}" alt=""
+                 style="max-height:90px;width:auto;max-width:180px;margin:0 auto;display:block;object-fit:contain;opacity:.85;">
           </div>
           @endfor
         @endif
@@ -550,7 +547,7 @@
 
       var swiper = new Swiper(".swiper-container", swiperOptions);
 
-      // Override nav background scroll logic — use banner height, not header-text height.
+      // Override nav background scroll logic ï¿½ use banner height, not header-text height.
       // custom.js registers its handler first; this one fires after and corrects the class.
       (function() {
         function updateNav() {
@@ -565,6 +562,26 @@
         $(window).on('scroll.homeNav', updateNav);
         updateNav(); // initialise on page load
       })();
+
+      // Client logos carousel
+      if ($('.owl-clients').length) {
+        $('.owl-clients').owlCarousel({
+          loop: true,
+          autoplay: true,
+          autoplayTimeout: 2500,
+          autoplayHoverPause: true,
+          smartSpeed: 700,
+          nav: false,
+          dots: false,
+          margin: 30,
+          responsive: {
+            0:    { items: 2 },
+            480:  { items: 3 },
+            768:  { items: 4 },
+            1000: { items: 6 }
+          }
+        });
+      }
 
       // Testimonials carousel
       if ($('.owl-testimonials').length) {

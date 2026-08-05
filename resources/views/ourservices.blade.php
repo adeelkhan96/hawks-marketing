@@ -65,6 +65,9 @@
     background:#f1a51e; border-color:#f1a51e; color:#fff;
 }
 
+/* Remove templatemo 120px top margin from all sections on this page */
+section { margin-top: 0 !important; }
+
 /* Section heading left-aligned with accent */
 .svc-section-label {
     font-size:12px; font-weight:700; text-transform:uppercase;
@@ -361,7 +364,7 @@
             <div class="col-lg-7">
                 <p style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">Let's Get Started</p>
                 <h3 style="color:#212741;font-size:36px;font-weight:800;line-height:1.3;margin-bottom:16px;">Ready to <em style="font-style:normal;color:#f1a51e;">Grow</em> Your<br>Business?</h3>
-                <p style="color:#6b7280;font-size:15px;line-height:1.8;max-width:480px;">Tell us your goals and we\'ll build a strategy that delivers. No fluff, no guesswork — just results.</p>
+                <p style="color:#6b7280;font-size:15px;line-height:1.8;max-width:480px;">Tell us your goals and we'll build a strategy that delivers. No fluff, no guesswork — just results.</p>
             </div>
             <div class="col-lg-5 text-lg-end">
                 <a href="{{ route('contact') }}" style="display:inline-flex;align-items:center;gap:10px;background:#f1a51e;color:#fff;padding:16px 36px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(241,165,30,.35);">

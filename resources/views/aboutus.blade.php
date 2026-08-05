@@ -237,7 +237,6 @@
 <section style="background:#fff;padding:80px 0 100px;">
     <div class="container">
         <div class="section-heading" style="margin-bottom:60px;">
-            <h6>OUR PEOPLE</h6>
             <h4>Meet Our Core Team</h4>
         </div>
 
@@ -265,7 +264,7 @@
                     </div>
                     <div style="text-align:left;">
                         <div style="color:#fff;font-size:14px;font-weight:700;">Talha Zafar</div>
-                        <div style="color:#f1a51e;font-size:11px;font-weight:600;letter-spacing:.5px;">Director Operations (DO)</div>
+                        <div style="color:#f1a51e;font-size:11px;font-weight:600;letter-spacing:.5px;">Head of Operations</div>
                     </div>
                 </div>
             </div>

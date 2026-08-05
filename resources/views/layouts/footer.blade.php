@@ -9,7 +9,7 @@
           <a href="{{ route('home') }}">
             <img src="{{ asset('assets/images/logo.png') }}" alt="Hawks Marketing" class="footer-logo">
           </a>
-          <p class="footer-tagline">Connecting brands with Future</p>
+          <p class="footer-tagline">Connecting Brands To The Future</p>
           <div class="footer-social">
             <a href="https://www.instagram.com/hawksmarketing.pk" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
             <a href="https://www.facebook.com/profile.php?id=61577364703717" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -39,7 +39,7 @@
           <div class="col-6">
             <ul class="footer-links">
               <li><a href="{{ route('seo-services') }}">SEO Services</a></li>
-              <li><a href="{{ route('social-media') }}">Social Media</a></li>
+              <li><a href="{{ route('social-media') }}">Social Media Management</a></li>
               <li><a href="{{ route('ppc-advertising') }}">PPC Advertising</a></li>
               <li><a href="{{ route('graphic-designing') }}">Graphic Designing</a></li>
               <li><a href="{{ route('ui-ux-designing') }}">UI/UX Design</a></li>
@@ -52,7 +52,7 @@
               <li><a href="{{ route('web-development') }}">Web Development</a></li>
               <li><a href="{{ route('app-development') }}">App Development</a></li>
               <li><a href="{{ route('branding-service') }}">Branding</a></li>
-              <li><a href="{{ route('content-writing') }}">Content Writing</a></li>
+              <li><a href="{{ route('content-writing') }}">Content Creation</a></li>
               <li><a href="{{ route('blog-writing') }}">Blog Writing</a></li>
               <li><a href="{{ route('business-analysis') }}">Business Analysis</a></li>
               <li><a href="{{ route('consultation') }}">Consultation</a></li>

@@ -147,13 +147,13 @@
                 style="border-radius:8px;font-size:13px;">
             <i class="fas fa-file me-1"></i> Draft
         </button>
-        <button wire:click="save" type="button"
+        <button wire:click="publish" type="button"
                 class="btn btn-sm fw-semibold" style="background:#f1a51e;color:#fff;border-radius:8px;padding:8px 22px;"
-                wire:loading.attr="disabled" wire:target="featuredImage,save">
+                wire:loading.attr="disabled" wire:target="featuredImage,save,publish">
             <span wire:loading wire:target="featuredImage"><span class="spinner-border spinner-border-sm me-1"></span> Uploading…</span>
             <span wire:loading.remove wire:target="featuredImage">
-                <span wire:loading.remove wire:target="save"><i class="fas fa-save me-1"></i> Publish</span>
-                <span wire:loading wire:target="save"><i class="fas fa-spinner fa-spin me-1"></i> Saving…</span>
+                <span wire:loading.remove wire:target="save,publish"><i class="fas fa-save me-1"></i> Publish</span>
+                <span wire:loading wire:target="save,publish"><i class="fas fa-spinner fa-spin me-1"></i> Saving…</span>
             </span>
         </button>
     </div>

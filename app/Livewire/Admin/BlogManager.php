@@ -51,6 +51,15 @@ class BlogManager extends Component
         }
     }
 
+    public function publish(): void
+    {
+        $this->status = 'published';
+        if (! $this->publishedAt) {
+            $this->publishedAt = now()->format('Y-m-d\TH:i');
+        }
+        $this->save();
+    }
+
     public function updatedFeaturedImage(): void
     {
         $this->validate(['featuredImage' => 'nullable|image|max:5120|mimes:jpg,jpeg,png,webp']);
