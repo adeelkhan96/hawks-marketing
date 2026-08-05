@@ -13,6 +13,7 @@ class BannerManager extends Component
 
     public $slides;
     public $image;
+    public $mobileImage;
     public $heading = '';
     public $subtext = '';
     public $editId = null;
@@ -61,6 +62,44 @@ class BannerManager extends Component
         ];
     }
 
+    /**
+     * Optional mobile-specific banner image. Recommended 1080x1080 (square) so it matches
+     * the mobile banner's near-square container with minimal cropping. If a slide has no
+     * mobile image, the front-end falls back to a plain gradient (no image) on phones
+     * rather than force-cropping the wide desktop image.
+     */
+    private function mobileImageRules(): array
+    {
+        return [
+            'nullable',
+            'image',
+            'max:4096',
+            'mimes:jpg,jpeg,png,webp',
+            function ($attribute, $value, $fail) {
+                if (! $value) {
+                    return;
+                }
+                $size = @getimagesize($value->getRealPath());
+                if (! $size) {
+                    $fail('Could not read the image dimensions. Please try a different file.');
+                    return;
+                }
+                [$width, $height] = $size;
+                $targetRatio = 1.0;
+                $actualRatio = $width / $height;
+                $tolerance   = 0.15;
+
+                if (abs($actualRatio - $targetRatio) / $targetRatio > $tolerance) {
+                    $fail("Mobile image must be close to a square (1080×1080, 1:1) ratio. Your image is {$width}×{$height} (" . round($actualRatio, 2) . ":1) — please crop it and re-upload.");
+                    return;
+                }
+                if ($width < 800) {
+                    $fail('Mobile image is too small — please upload at least 800px wide so it stays sharp.');
+                }
+            },
+        ];
+    }
+
     public function loadSlides(): void
     {
         $this->slides = BannerSlide::orderBy('sort_order')->orderBy('id')->get();
@@ -71,12 +110,18 @@ class BannerManager extends Component
         $this->validate(['image' => $this->imageRules()]);
     }
 
+    public function updatedMobileImage(): void
+    {
+        $this->validate(['mobileImage' => $this->mobileImageRules()]);
+    }
+
     public function save(): void
     {
         $this->validate([
-            'heading' => 'nullable|string|max:200',
-            'subtext'  => 'nullable|string|max:500',
-            'image'    => $this->imageRules(),
+            'heading'     => 'nullable|string|max:200',
+            'subtext'     => 'nullable|string|max:500',
+            'image'       => $this->imageRules(),
+            'mobileImage' => $this->mobileImageRules(),
         ]);
 
         $dir = public_path('assets/images/banners');
@@ -91,38 +136,65 @@ class BannerManager extends Component
                 $this->saveUpload($this->image, $dir, $filename);
                 $slide->image = 'assets/images/banners/' . $filename;
             }
+            if ($this->mobileImage) {
+                $this->deleteUpload($slide->mobile_image);
+                $filename = 'banner_mobile_' . time() . '.' . $this->mobileImage->getClientOriginalExtension();
+                $this->saveUpload($this->mobileImage, $dir, $filename);
+                $slide->mobile_image = 'assets/images/banners/' . $filename;
+            }
             $slide->save();
             $this->message = 'Slide updated.';
         } else {
             $filename = 'banner_' . time() . '.' . $this->image->getClientOriginalExtension();
             $this->saveUpload($this->image, $dir, $filename);
+
+            $mobileImagePath = null;
+            if ($this->mobileImage) {
+                $mobileFilename   = 'banner_mobile_' . time() . '.' . $this->mobileImage->getClientOriginalExtension();
+                $this->saveUpload($this->mobileImage, $dir, $mobileFilename);
+                $mobileImagePath = 'assets/images/banners/' . $mobileFilename;
+            }
+
             BannerSlide::create([
-                'image'      => 'assets/images/banners/' . $filename,
-                'heading'    => $this->heading ?: null,
-                'subtext'    => $this->subtext ?: null,
-                'sort_order' => BannerSlide::max('sort_order') + 1,
-                'active'     => true,
+                'image'        => 'assets/images/banners/' . $filename,
+                'mobile_image' => $mobileImagePath,
+                'heading'      => $this->heading ?: null,
+                'subtext'      => $this->subtext ?: null,
+                'sort_order'   => BannerSlide::max('sort_order') + 1,
+                'active'       => true,
             ]);
             $this->message = 'Slide added.';
         }
 
-        $this->reset(['image', 'heading', 'subtext', 'editId']);
+        $this->reset(['image', 'mobileImage', 'heading', 'subtext', 'editId']);
         $this->loadSlides();
     }
 
     public function edit(int $id): void
     {
         $slide = BannerSlide::findOrFail($id);
-        $this->editId  = $slide->id;
-        $this->heading = $slide->heading ?? '';
-        $this->subtext  = $slide->subtext ?? '';
-        $this->image    = null;
-        $this->message  = '';
+        $this->editId      = $slide->id;
+        $this->heading     = $slide->heading ?? '';
+        $this->subtext      = $slide->subtext ?? '';
+        $this->image        = null;
+        $this->mobileImage  = null;
+        $this->message      = '';
     }
 
     public function cancelEdit(): void
     {
-        $this->reset(['image', 'heading', 'subtext', 'editId', 'message']);
+        $this->reset(['image', 'mobileImage', 'heading', 'subtext', 'editId', 'message']);
+    }
+
+    public function removeMobileImage(): void
+    {
+        if (! $this->editId) {
+            return;
+        }
+        $slide = BannerSlide::findOrFail($this->editId);
+        $this->deleteUpload($slide->mobile_image);
+        $slide->update(['mobile_image' => null]);
+        $this->message = 'Mobile image removed — this slide will use the plain gradient on phones.';
     }
 
     public function toggleActive(int $id): void
@@ -172,6 +244,7 @@ class BannerManager extends Component
     {
         $slide = BannerSlide::findOrFail($this->deleteId);
         $this->deleteUpload($slide->image);
+        $this->deleteUpload($slide->mobile_image);
         $slide->delete();
         $this->deleteId = null;
         $this->message  = 'Slide removed.';

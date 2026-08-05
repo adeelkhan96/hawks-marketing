@@ -150,11 +150,10 @@ header nav a.active { color: #f1a51e !important; }
   width: 55% !important;
   z-index: 10 !important;
 }
-/* Mobile: aspect-ratio was proving unreliable in practice (inconsistent height/cropping
-   across mobile browsers) and the header nav (absolutely positioned over the banner) would
-   cover most of a ratio-locked short banner anyway. Reverting mobile to the simpler, known
-   fixed-height + cover approach — moderate crop, but reliably visible. Desktop/tablet keeps
-   the aspect-ratio fix above (no reported issues there). */
+/* Mobile: the wide 2.74:1 desktop image cannot show without heavy cropping on a narrow
+   phone, so slides use a separate, optional square (1080x1080) mobile-specific image
+   instead (--mobile-bg custom property, set inline per-slide). Slides without one fall
+   back to a plain brand gradient rather than force-cropping the desktop image. */
 @media (max-width: 767px) {
   .swiper-container {
     aspect-ratio: unset !important;
@@ -162,7 +161,11 @@ header nav a.active { color: #f1a51e !important; }
     max-height: none !important;
   }
   .slide-inner {
-    background-position: left top !important;
+    background-image: var(--mobile-bg, none) !important;
+    background-position: center center !important;
+  }
+  .slide-inner.no-mobile-banner {
+    background-image: linear-gradient(135deg, #212741 0%, #2d3561 100%) !important;
   }
   .swiper-button-next, .swiper-button-prev {
     display: none !important;

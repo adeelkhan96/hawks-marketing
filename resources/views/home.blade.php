@@ -22,7 +22,8 @@
       @if($bannerCount > 0)
         @foreach($bannerSlides as $slide)
         <div class="swiper-slide">
-          <div class="slide-inner" style="background-image:url({{ asset($slide->image) }})">
+          <div class="slide-inner {{ $slide->mobile_image ? '' : 'no-mobile-banner' }}"
+               style="background-image:url({{ asset($slide->image) }});{{ $slide->mobile_image ? ' --mobile-bg:url('.asset($slide->mobile_image).');' : '' }}">
             <div class="container">
               <div class="row">
                 <div class="col-lg-8">
@@ -43,7 +44,7 @@
         @endforeach
       @else
         <div class="swiper-slide">
-          <div class="slide-inner" style="background-image:url({{ asset($defaultImage) }})">
+          <div class="slide-inner no-mobile-banner" style="background-image:url({{ asset($defaultImage) }})">
             <div class="container">
               <div class="row">
                 <div class="col-lg-8">

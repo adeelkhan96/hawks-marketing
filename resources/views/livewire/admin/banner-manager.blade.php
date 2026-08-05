@@ -28,20 +28,45 @@
               <div wire:loading wire:target="image" class="small text-muted mt-1"><i class="fas fa-spinner fa-spin me-1"></i>Checking image…</div>
             </div>
 
+            @php $es = $editId ? \App\Models\BannerSlide::find($editId) : null; @endphp
+
             {{-- Image preview --}}
             @if($image)
               <div class="mb-3 rounded overflow-hidden" style="height:120px;background:#212741;">
                 <img src="{{ $image->temporaryUrl() }}" alt="Preview"
                      style="width:100%;height:100%;object-fit:cover;opacity:.85;">
               </div>
-            @elseif($editId)
-              @php $es = \App\Models\BannerSlide::find($editId); @endphp
-              @if($es)
+            @elseif($es)
               <div class="mb-3 rounded overflow-hidden" style="height:120px;background:#212741;">
                 <img src="{{ asset($es->image) }}" alt="Current"
                      style="width:100%;height:100%;object-fit:cover;opacity:.85;">
               </div>
-              @endif
+            @endif
+
+            <div class="mb-3 pt-2 border-top">
+              <label class="form-label fw-semibold">Mobile Banner Image <span class="text-muted fw-normal">(optional)</span></label>
+              <input type="file" class="form-control" wire:model="mobileImage" accept="image/jpeg,image/png,image/webp">
+              <div class="form-text">Recommended: close to <strong>1080 × 1080 px</strong> (square, 1:1 &mdash; some tolerance allowed). Used only on phone screens instead of cropping the wide desktop image. If left empty, phones show a plain gradient background with just the heading. &nbsp;|&nbsp; JPG, PNG or WebP &nbsp;|&nbsp; Max 4 MB, min 800px wide</div>
+              @error('mobileImage')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+              <div wire:loading wire:target="mobileImage" class="small text-muted mt-1"><i class="fas fa-spinner fa-spin me-1"></i>Checking image…</div>
+            </div>
+
+            {{-- Mobile image preview --}}
+            @if($mobileImage)
+              <div class="mb-3 rounded overflow-hidden" style="height:120px;width:120px;background:#212741;">
+                <img src="{{ $mobileImage->temporaryUrl() }}" alt="Mobile preview"
+                     style="width:100%;height:100%;object-fit:cover;opacity:.85;">
+              </div>
+            @elseif($es && $es->mobile_image)
+              <div class="mb-3 d-flex align-items-center gap-2">
+                <div class="rounded overflow-hidden" style="height:120px;width:120px;background:#212741;flex-shrink:0;">
+                  <img src="{{ asset($es->mobile_image) }}" alt="Current mobile"
+                       style="width:100%;height:100%;object-fit:cover;opacity:.85;">
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger" wire:click="removeMobileImage">
+                  <i class="fas fa-trash me-1"></i>Remove
+                </button>
+              </div>
             @endif
 
             <div class="mb-3">
@@ -60,11 +85,11 @@
 
             <div class="d-flex gap-2">
               <button type="submit" class="btn btn-primary flex-grow-1"
-                      wire:loading.attr="disabled" wire:target="image">
-                <span wire:loading wire:target="image">
+                      wire:loading.attr="disabled" wire:target="image,mobileImage">
+                <span wire:loading wire:target="image,mobileImage">
                   <span class="spinner-border spinner-border-sm me-1"></span>Uploading…
                 </span>
-                <span wire:loading.remove wire:target="image">
+                <span wire:loading.remove wire:target="image,mobileImage">
                   <i class="fas fa-{{ $editId ? 'save' : 'plus' }} me-1"></i>
                   {{ $editId ? 'Save Changes' : 'Add Slide' }}
                 </span>
