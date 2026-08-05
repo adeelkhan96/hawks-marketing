@@ -42,7 +42,10 @@
     @else
 
     {{-- Featured first post (large card) --}}
-    @php $featured = $blogs->first(); $rest = $blogs->skip(1); @endphp
+    @php
+      $featured = $blogs->firstWhere('is_featured', true) ?? $blogs->first();
+      $rest = $blogs->filter(fn($b) => $b->id !== $featured->id);
+    @endphp
 
     <div class="row mb-5">
       <div class="col-12">

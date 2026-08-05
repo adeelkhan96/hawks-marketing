@@ -16,6 +16,7 @@ class Blog extends Model
         'layout',
         'author',
         'status',
+        'is_featured',
         'published_at',
         'meta_title',
         'meta_description',
@@ -23,6 +24,7 @@ class Blog extends Model
 
     protected $casts = [
         'published_at' => 'datetime',
+        'is_featured'  => 'boolean',
     ];
 
     public function scopePublished($query)

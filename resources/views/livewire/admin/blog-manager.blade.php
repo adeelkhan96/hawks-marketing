@@ -42,6 +42,7 @@
                     <th style="font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;padding:14px 20px;">Title</th>
                     <th style="font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;">Layout</th>
                     <th style="font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;">Status</th>
+                    <th style="font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;">Featured</th>
                     <th style="font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;">Date</th>
                     <th style="font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;">Actions</th>
                 </tr>
@@ -78,6 +79,13 @@
                             {{ ucfirst($blog->status) }}
                         </button>
                     </td>
+                    <td class="text-center">
+                        <button wire:click="toggleFeatured({{ $blog->id }})" class="border-0 bg-transparent p-0"
+                            style="cursor:pointer;font-size:20px;color:{{ $blog->is_featured ? '#f1a51e' : '#d1d5db' }};"
+                            title="{{ $blog->is_featured ? 'Remove featured' : 'Set as featured' }}">
+                            <i class="fas fa-star"></i>
+                        </button>
+                    </td>
                     <td style="font-size:13px;color:#6b7280;">
                         {{ $blog->published_at ? $blog->published_at->format('d M Y') : $blog->updated_at->format('d M Y') }}
                     </td>
@@ -97,7 +105,7 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="text-center py-5">
+                    <td colspan="6" class="text-center py-5">
                         <div style="color:#9ca3af;">
                             <i class="fas fa-newspaper" style="font-size:36px;margin-bottom:12px;display:block;opacity:.4;"></i>
                             No blog posts yet.

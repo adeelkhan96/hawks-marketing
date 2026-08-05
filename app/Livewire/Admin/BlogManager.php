@@ -173,6 +173,17 @@ class BlogManager extends Component
         $blog->save();
     }
 
+    public function toggleFeatured(int $id): void
+    {
+        $blog = Blog::findOrFail($id);
+        if ($blog->is_featured) {
+            $blog->update(['is_featured' => false]);
+        } else {
+            Blog::where('is_featured', true)->update(['is_featured' => false]);
+            $blog->update(['is_featured' => true]);
+        }
+    }
+
     public function backToList(): void
     {
         $this->resetForm();
