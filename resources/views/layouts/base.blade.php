@@ -147,23 +147,24 @@ header nav a.active { color: #f1a51e !important; }
   width: 55% !important;
   z-index: 10 !important;
 }
-/* Mobile: banner is now a short strip (locked ratio), so text is centered and compact instead
-   of bottom-anchored. Theme CSS already hides .header-text p under 767px, so only the
-   heading + button remain — heading is clamped to 2 lines so it can never overflow the strip. */
+/* Mobile: the header nav is absolutely positioned over the top ~110px of the banner (by
+   design, for the transparent-until-scroll effect) — pure aspect-ratio makes the banner so
+   short on phones that the header would cover almost all of it. A floor keeps enough of the
+   banner visible below the header (still far less cropping than the old fixed 380px height). */
 @media (max-width: 767px) {
+  .swiper-container {
+    min-height: 300px !important;
+  }
   .slide-inner .header-text {
-    top: 50% !important;
-    bottom: auto !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    width: 92% !important;
-    text-align: center !important;
+    width: 90% !important;
+    bottom: 24px !important;
+    left: 16px !important;
     z-index: 10 !important;
   }
   .slide-inner .header-text h2 {
-    font-size: 18px !important;
-    line-height: 24px !important;
-    margin-bottom: 6px !important;
+    font-size: 19px !important;
+    line-height: 25px !important;
+    margin-bottom: 8px !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 2 !important;
     -webkit-box-orient: vertical !important;
