@@ -34,11 +34,6 @@
                     @if($slide->subtext)
                     <p>{{ $slide->subtext }}</p>
                     @endif
-                    <div class="buttons">
-                      <div class="orange-button">
-                        <a href="{{ route('contact') }}">Contact Us</a>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -56,11 +51,6 @@
                     <h2>{!! $defaultHeading !!}</h2>
                     <div class="div-dec"></div>
                     <p>{{ $defaultSubtext }}</p>
-                    <div class="buttons">
-                      <div class="orange-button">
-                        <a href="{{ route('contact') }}">Contact Us</a>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>

@@ -178,8 +178,6 @@ header nav a.active { color: #f1a51e !important; }
     overflow: hidden !important;
   }
   .slide-inner .header-text .div-dec { display: none !important; }
-  .slide-inner .header-text .buttons { margin-top: 4px !important; }
-  .slide-inner .header-text .buttons .orange-button a { padding: 8px 18px !important; font-size: 12px !important; }
   .services-grid-section { padding: 50px 0 !important; }
 }
 
