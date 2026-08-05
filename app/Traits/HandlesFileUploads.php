@@ -26,8 +26,9 @@ trait HandlesFileUploads
         return $destination;
     }
 
-    protected function deleteUpload(string $relativePath): void
+    protected function deleteUpload(?string $relativePath): void
     {
+        if (! $relativePath) return;
         $full = public_path($relativePath);
         if ($full && file_exists($full)) {
             @unlink($full);
