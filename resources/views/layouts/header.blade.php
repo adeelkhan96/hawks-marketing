@@ -6,7 +6,7 @@
                   <nav class="main-nav">
                       <!-- ***** Logo Start ***** -->
                       <a href="{{route('home')}}" class="logo">
-                          <img src="assets/images/logo.png" alt="Hawks Marketing">
+                          <img src="{{ asset('assets/images/logo.png') }}" alt="Hawks Marketing">
                       </a>
                       <!-- ***** Logo End ***** -->
                       <!-- ***** Menu Start ***** -->
