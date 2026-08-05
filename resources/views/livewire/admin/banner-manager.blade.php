@@ -23,8 +23,9 @@
                 <span class="text-danger">{{ $editId ? '' : '*' }}</span>
               </label>
               <input type="file" class="form-control" wire:model="image" accept="image/jpeg,image/png,image/webp">
-              <div class="form-text">Recommended: <strong>1920 × 700 px</strong> (wide &amp; short). Taller images like 16:9 will be cropped. Keep text in the upper-center area. &nbsp;|&nbsp; JPG, PNG or WebP &nbsp;|&nbsp; Max 4 MB</div>
+              <div class="form-text">Required: close to <strong>1920 × 700 px</strong> (wide &amp; short, ~2.74:1 ratio &mdash; a small tolerance is allowed). The banner is displayed at this exact ratio on every screen size, so other ratios (like 16:9 or square) will be rejected on upload. Keep key content centered. &nbsp;|&nbsp; JPG, PNG or WebP &nbsp;|&nbsp; Max 4 MB, min 1200px wide</div>
               @error('image')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+              <div wire:loading wire:target="image" class="small text-muted mt-1"><i class="fas fa-spinner fa-spin me-1"></i>Checking image…</div>
             </div>
 
             {{-- Image preview --}}

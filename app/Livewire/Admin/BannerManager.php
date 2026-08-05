@@ -24,9 +24,51 @@ class BannerManager extends Component
         $this->loadSlides();
     }
 
+    /**
+     * Banner uploads must be close to the 1920x700 ratio the front-end CSS locks the
+     * banner container to (aspect-ratio: 1920/700) — otherwise background-size:cover
+     * would have to crop the sides or top/bottom of the image.
+     */
+    private function imageRules(): array
+    {
+        return [
+            $this->editId ? 'nullable' : 'required',
+            'image',
+            'max:4096',
+            'mimes:jpg,jpeg,png,webp',
+            function ($attribute, $value, $fail) {
+                if (! $value) {
+                    return;
+                }
+                $size = @getimagesize($value->getRealPath());
+                if (! $size) {
+                    $fail('Could not read the image dimensions. Please try a different file.');
+                    return;
+                }
+                [$width, $height] = $size;
+                $targetRatio = 1920 / 700;
+                $actualRatio = $width / $height;
+                $tolerance   = 0.05;
+
+                if (abs($actualRatio - $targetRatio) / $targetRatio > $tolerance) {
+                    $fail("Image must be close to a 1920×700 (wide & short, ~2.74:1) aspect ratio. Your image is {$width}×{$height} (" . round($actualRatio, 2) . ":1) — please crop it and re-upload.");
+                    return;
+                }
+                if ($width < 1200) {
+                    $fail('Image is too small — please upload at least 1200px wide so the banner stays sharp.');
+                }
+            },
+        ];
+    }
+
     public function loadSlides(): void
     {
         $this->slides = BannerSlide::orderBy('sort_order')->orderBy('id')->get();
+    }
+
+    public function updatedImage(): void
+    {
+        $this->validate(['image' => $this->imageRules()]);
     }
 
     public function save(): void
@@ -34,7 +76,7 @@ class BannerManager extends Component
         $this->validate([
             'heading' => 'nullable|string|max:200',
             'subtext'  => 'nullable|string|max:500',
-            'image'    => $this->editId ? 'nullable|image|max:4096|mimes:jpg,jpeg,png,webp' : 'required|image|max:4096|mimes:jpg,jpeg,png,webp',
+            'image'    => $this->imageRules(),
         ]);
 
         $dir = public_path('assets/images/banners');

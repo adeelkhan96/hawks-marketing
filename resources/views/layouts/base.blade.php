@@ -115,20 +115,25 @@ header nav a.active { color: #f1a51e !important; }
 .tp-stars i, .tp-badge { color: #f1a51e !important; }
 .testimonial-placeholder-card i { color: #f1a51e !important; }
 
-/* --- Banner: fixed height so cover fills edge-to-edge without 100vh empty space --- */
+/* --- Banner: height is locked to the required upload ratio (1920x700) instead of a fixed
+   px value, so background-size:cover never has to crop the sides on any screen width —
+   the banner simply gets proportionally shorter on narrow phones. max-height keeps ultra-wide
+   monitors from stretching it too tall. Uploads are validated to this ratio in BannerManager. --- */
 .swiper-container {
-  height: 620px !important;
+  height: auto !important;
+  aspect-ratio: 1920 / 700 !important;
+  max-height: 700px !important;
 }
 .slide-inner {
   background-size: cover !important;
-  background-position: top center !important;
+  background-position: center center !important;
 }
-/* Gradient fade so the bottom edge blends into the dark section below */
+/* Gradient fade so the bottom edge blends into the dark section below (proportional, not fixed px) */
 .slide-inner::after {
   content: '';
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  height: 180px;
+  height: 30%;
   background: linear-gradient(to bottom, transparent, #212741);
   z-index: 1;
   pointer-events: none;
@@ -142,20 +147,31 @@ header nav a.active { color: #f1a51e !important; }
   width: 55% !important;
   z-index: 10 !important;
 }
-/* Mobile: shrink banner height, anchor image left so text start is visible, reduce gap */
+/* Mobile: banner is now a short strip (locked ratio), so text is centered and compact instead
+   of bottom-anchored. Theme CSS already hides .header-text p under 767px, so only the
+   heading + button remain — heading is clamped to 2 lines so it can never overflow the strip. */
 @media (max-width: 767px) {
-  .swiper-container { height: 380px !important; }
-  .slide-inner {
-    background-position: left top !important;
-  }
-  .slide-inner::after { height: 80px !important; }
   .slide-inner .header-text {
-    width: 90% !important;
-    bottom: 20px !important;
-    left: 16px !important;
+    top: 50% !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 92% !important;
+    text-align: center !important;
+    z-index: 10 !important;
   }
-  .slide-inner .header-text h2 { font-size: 22px !important; line-height: 30px !important; margin-bottom: 10px !important; }
-  .slide-inner .header-text p  { font-size: 13px !important; margin-right: 0 !important; margin-bottom: 14px !important; }
+  .slide-inner .header-text h2 {
+    font-size: 18px !important;
+    line-height: 24px !important;
+    margin-bottom: 6px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  .slide-inner .header-text .div-dec { display: none !important; }
+  .slide-inner .header-text .buttons { margin-top: 4px !important; }
+  .slide-inner .header-text .buttons .orange-button a { padding: 8px 18px !important; font-size: 12px !important; }
   .services-grid-section { padding: 50px 0 !important; }
 }
 
