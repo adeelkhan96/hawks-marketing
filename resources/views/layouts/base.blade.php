@@ -150,14 +150,19 @@ header nav a.active { color: #f1a51e !important; }
   width: 55% !important;
   z-index: 10 !important;
 }
-/* Mobile: the header nav is absolutely positioned over the top ~110px of the banner (by
-   design, for the transparent-until-scroll effect) — pure aspect-ratio makes the banner so
-   short on phones that the header would cover almost all of it. A floor keeps enough of the
-   banner visible below the header. Nav arrows are hidden — swipe/autoplay covers navigation
-   and the arrows had nowhere sensible to sit on such a short banner. */
+/* Mobile: aspect-ratio was proving unreliable in practice (inconsistent height/cropping
+   across mobile browsers) and the header nav (absolutely positioned over the banner) would
+   cover most of a ratio-locked short banner anyway. Reverting mobile to the simpler, known
+   fixed-height + cover approach — moderate crop, but reliably visible. Desktop/tablet keeps
+   the aspect-ratio fix above (no reported issues there). */
 @media (max-width: 767px) {
   .swiper-container {
-    min-height: 380px !important;
+    aspect-ratio: unset !important;
+    height: 380px !important;
+    max-height: none !important;
+  }
+  .slide-inner {
+    background-position: left top !important;
   }
   .swiper-button-next, .swiper-button-prev {
     display: none !important;
@@ -179,6 +184,18 @@ header nav a.active { color: #f1a51e !important; }
   }
   .slide-inner .header-text .div-dec { display: none !important; }
   .services-grid-section { padding: 50px 0 !important; }
+}
+
+/* --- Mobile: header was a tall solid bar (110px, logo line-height 120px) — shrink it to a
+   slim hamburger-only bar so it doesn't dominate the screen above the banner. --- */
+@media (max-width: 767px) {
+  .header-area { height: 64px !important; }
+  .header-area .main-nav { min-height: 64px !important; }
+  .header-area .main-nav .logo,
+  .background-header .main-nav .logo { line-height: 64px !important; }
+  .header-area .main-nav .logo img { max-height: 34px !important; width: auto !important; }
+  .header-area .main-nav .menu-trigger,
+  .background-header .main-nav .menu-trigger { top: 12px !important; }
 }
 
 /* --- Home: Partners / Client Logos --- */
