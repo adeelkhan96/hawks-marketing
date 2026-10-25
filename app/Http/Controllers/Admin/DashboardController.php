@@ -85,7 +85,11 @@ class DashboardController extends Controller
         File::ensureDirectoryExists($dir);
 
         $filename = 'inline_' . time() . '_' . rand(100, 999) . '.' . $request->file('image')->getClientOriginalExtension();
-        $request->file('image')->move($dir, $filename);
+        // copy() instead of move(): rename() into public_html fails on the cPanel host
+        $source = $request->file('image')->getRealPath();
+        if (! @copy($source, $dir . '/' . $filename)) {
+            file_put_contents($dir . '/' . $filename, file_get_contents($source));
+        }
 
         return response()->json(['url' => asset('assets/images/blogs/inline/' . $filename)]);
     }
