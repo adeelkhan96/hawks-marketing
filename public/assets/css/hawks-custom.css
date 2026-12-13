@@ -640,16 +640,16 @@ body .hawks-footer a:hover {
 /* ---- Services Grid (Home Page) ---- */
 .services-grid-section {
   padding: 80px 0;
-  background: #eef0f7;
-  --bs-link-color: #212741;
-  --bs-link-color-rgb: 33,39,65;
+  background: #212741;
+  --bs-link-color: rgba(255,255,255,0.65);
+  --bs-link-color-rgb: 255,255,255;
   --bs-link-hover-color: #f1a51e;
   --bs-link-hover-color-rgb: 255,81,26;
 }
 body .services-grid-section a,
 body .services-grid-section a:link,
 body .services-grid-section a:visited {
-  color: #555 !important;
+  color: rgba(255,255,255,0.65) !important;
   text-decoration: none !important;
 }
 body .services-grid-section a:hover {
@@ -673,10 +673,10 @@ body .services-grid-section a:hover {
 .service-category-card h5 {
   font-size: 15px;
   font-weight: 700;
-  color: #212741 !important;
+  color: #fff !important;
   margin-bottom: 14px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -684,7 +684,7 @@ body .services-grid-section a:hover {
 body .services-grid-section .service-category-card h5 a,
 body .services-grid-section .service-category-card h5 a:link,
 body .services-grid-section .service-category-card h5 a:visited {
-  color: #212741 !important;
+  color: #fff !important;
   text-decoration: none !important;
 }
 body .services-grid-section .service-category-card h5 a:hover {
@@ -729,7 +729,7 @@ body .services-grid-section .service-category-card h5 a:hover {
 body .services-grid-section .service-category-card ul li a,
 body .services-grid-section .service-category-card ul li a:link,
 body .services-grid-section .service-category-card ul li a:visited {
-  color: #555 !important;
+  color: rgba(255,255,255,0.65) !important;
   text-decoration: none !important;
   font-size: 13.5px;
   transition: color 0.2s;
