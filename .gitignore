@@ -30,3 +30,6 @@ Homestead.yaml
 Thumbs.db
 "/vendor" 
 "/node_modules" 
+
+# Composer binary kept on the server for composer installs
+/composer.phar
