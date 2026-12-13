@@ -136,6 +136,10 @@
     </script>
     @endif
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Bootstrap core CSS -->
@@ -144,11 +148,11 @@
 
     <!-- Additional CSS Files -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-<link rel="stylesheet" href="{{ asset('assets/css/templatemo-574-mexant.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('assets/css/templatemo-574-mexant.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/owl.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
-    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/hawks-custom.css') }}?v=8">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7.4.1/swiper-bundle.min.css">
+    <link rel="stylesheet" href="{{ asset('assets/css/hawks-custom.css') }}?v=9">
 <!--
 
 TemplateMo 574 Mexant
@@ -309,7 +313,7 @@ header nav a.active { color: #f1a51e !important; }
   transform: translateY(-5px) !important;
   box-shadow: 0 16px 40px rgba(0,0,0,0.25) !important;
 }
-.service-category-card h5 {
+.service-category-card h3 {
   font-size: 15px !important;
   font-weight: 700 !important;
   color: #fff !important;
@@ -320,13 +324,13 @@ header nav a.active { color: #f1a51e !important; }
   align-items: center !important;
   gap: 12px !important;
 }
-.service-category-card h5 a,
-.service-category-card h5 a:link,
-.service-category-card h5 a:visited {
+.service-category-card h3 a,
+.service-category-card h3 a:link,
+.service-category-card h3 a:visited {
   color: #fff !important;
   text-decoration: none !important;
 }
-.service-category-card h5 a:hover { color: #f1a51e !important; }
+.service-category-card h3 a:hover { color: #f1a51e !important; }
 .service-category-card .scc-icon {
   width: 38px !important;
   height: 38px !important;
@@ -424,9 +428,9 @@ header nav a.active { color: #f1a51e !important; }
   color: rgba(255,255,255,0.65) !important;
 }
 .hawks-footer .footer-contact-list li a:hover { color: #f1a51e !important; }
-.hawks-footer .footer-tagline { color: rgba(255,255,255,0.5) !important; }
+.hawks-footer .footer-tagline { color: rgba(255,255,255,0.72) !important; }
 .hawks-footer .footer-bottom { text-align: center !important; padding: 18px 0 !important; border-top: 1px solid rgba(255,255,255,0.07) !important; }
-.hawks-footer .footer-bottom p { color: rgba(255,255,255,0.35) !important; font-size: 13px !important; margin: 0 !important; }
+.hawks-footer .footer-bottom p, .hawks-footer .footer-bottom a { color: rgba(255,255,255,0.65) !important; font-size: 13px !important; margin: 0 !important; }
 .hawks-footer .footer-social a {
   background: rgba(255,255,255,0.08) !important;
   border: 1px solid rgba(255,255,255,0.15) !important;
@@ -444,6 +448,13 @@ html { scroll-padding-top: 96px; }
 .section-heading h1 { margin-top: 10px; line-height: 40px; font-size: 36px; font-weight: 700; color: #212741; }
 .section-heading h2.as-h4 { margin-top: 10px; line-height: 40px; font-size: 36px; font-weight: 700; text-transform: capitalize; color: #212741; }
 .services-grid-section .section-heading h2.as-h4 { color: #fff !important; }
+/* Heading order (Lighthouse): lower headings promoted to h2/h3 keep the look of the h4/h5/h6 they replaced */
+.section-heading .eyebrow { font-size: 16px; text-transform: uppercase; color: #f1a51e; font-weight: 700; margin: 0; }
+section.simple-cta h2 { font-size: 36px; font-weight: 700; color: #fff; line-height: 50px; }
+section.simple-cta h2 em { font-style: normal; color: #43ba7f; }
+section.simple-cta h2 strong { color: #f1a51e; font-weight: 700; }
+section.about-us .right-content h2 { font-size: 22px; font-weight: 700; line-height: 40px; margin-bottom: 40px; }
+.hawks-footer h2.footer-col-heading { line-height: 1.4 !important; margin-top: 0 !important; }
 .stats-section .stat-item .stat-num { font-size: 52px; font-weight: 700; color: #f1a51e; margin-bottom: 8px; line-height: 1; }
 .hero-subline { display: block; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #f1a51e; margin-bottom: 10px; }
 
@@ -474,10 +485,12 @@ html { scroll-padding-top: 96px; }
 
   <body class="@yield('body-class')">
     @include('layouts.header')
+    <main id="main-content">
     @yield('content')
     @if(!empty($seoPage['related']))
       @include('partials.related-services', ['related' => $seoPage['related']])
     @endif
+    </main>
     @include('layouts.footer')
     @yield('js')
     <script>

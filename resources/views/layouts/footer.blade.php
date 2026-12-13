@@ -7,7 +7,7 @@
       <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
         <div class="footer-brand">
           <a href="{{ route('home') }}" aria-label="Hawks Marketing home">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="" class="footer-logo" loading="lazy">
+            <img src="{{ asset('assets/images/logo-130.webp') }}" alt="" class="footer-logo" width="60" height="60" loading="lazy">
           </a>
           <p class="footer-tagline">Connecting Brands To The Future</p>
           <div class="footer-social">
@@ -20,7 +20,7 @@
 
       {{-- Quick Links --}}
       <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
-        <h5 class="footer-col-heading">Quick Links</h5>
+        <h2 class="footer-col-heading">Quick Links</h2>
         <ul class="footer-links">
           <li><a href="{{ route('home') }}">Home</a></li>
           <li><a href="{{ route('about-us') }}">About Us</a></li>
@@ -35,7 +35,7 @@
 
       {{-- Services --}}
       <div class="col-lg-4 col-md-6 mb-5 mb-lg-0">
-        <h5 class="footer-col-heading">Our Services</h5>
+        <h2 class="footer-col-heading">Our Services</h2>
         <div class="row">
           <div class="col-6">
             <ul class="footer-links">
@@ -64,7 +64,7 @@
 
       {{-- Contact --}}
       <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
-        <h5 class="footer-col-heading">Contact Us</h5>
+        <h2 class="footer-col-heading">Contact Us</h2>
         @php $nap = \App\Support\Seo::config('nap'); @endphp
         <ul class="footer-contact-list">
           <li>

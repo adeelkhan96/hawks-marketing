@@ -1,3 +1,16 @@
+// jQuery UI (tabs.js) is no longer loaded: keep the one easing the menu code uses.
+if (window.jQuery && !jQuery.easing.easeInOutQuad) {
+	jQuery.easing.easeInOutQuad = function (p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
+}
+// Carousel arrows get accessible names once every carousel has been built.
+if (window.jQuery) {
+	jQuery(window).on('load', function () {
+		jQuery('.owl-prev').attr('aria-label', 'Previous slide');
+		jQuery('.owl-next').attr('aria-label', 'Next slide');
+		jQuery('.owl-dot').each(function (i) { jQuery(this).attr('aria-label', 'Go to slide ' + (i + 1)); });
+	});
+}
+
 (function ($) {
 	
 	"use strict";
@@ -146,8 +159,10 @@
 
 	// Menu Dropdown Toggle
 	if($('.menu-trigger').length){
-		$(".menu-trigger").on('click', function() {	
+		$(".menu-trigger").on('click', function(e) {
+			e.preventDefault();
 			$(this).toggleClass('active');
+			$(this).attr('aria-expanded', $(this).hasClass('active') ? 'true' : 'false');
 			$('.header-area .nav').slideToggle(200);
 		});
 	}

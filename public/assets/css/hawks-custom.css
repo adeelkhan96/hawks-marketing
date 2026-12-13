@@ -508,7 +508,7 @@ body .hawks-footer a:hover {
   display: block;
 }
 .hawks-footer .footer-tagline {
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.72);
   font-size: 13.5px;
   font-style: italic;
   margin-bottom: 20px;
@@ -627,7 +627,7 @@ body .hawks-footer a:hover {
   text-align: center;
 }
 .hawks-footer .footer-bottom p {
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.65);
   font-size: 13px;
   margin: 0;
 }
@@ -670,7 +670,7 @@ body .services-grid-section a:hover {
   box-shadow: 0 12px 40px rgba(33,39,65,0.16);
   transform: translateY(-5px);
 }
-.service-category-card h5 {
+.service-category-card h3 {
   font-size: 15px;
   font-weight: 700;
   color: #fff !important;
@@ -681,13 +681,13 @@ body .services-grid-section a:hover {
   align-items: center;
   gap: 10px;
 }
-body .services-grid-section .service-category-card h5 a,
-body .services-grid-section .service-category-card h5 a:link,
-body .services-grid-section .service-category-card h5 a:visited {
+body .services-grid-section .service-category-card h3 a,
+body .services-grid-section .service-category-card h3 a:link,
+body .services-grid-section .service-category-card h3 a:visited {
   color: #fff !important;
   text-decoration: none !important;
 }
-body .services-grid-section .service-category-card h5 a:hover {
+body .services-grid-section .service-category-card h3 a:hover {
   color: #f1a51e !important;
 }
 .service-category-card .scc-icon {

@@ -6,7 +6,7 @@
                   <nav class="main-nav">
                       <!-- ***** Logo Start ***** -->
                       <a href="{{route('home')}}" class="logo">
-                          <img src="{{ asset('assets/images/logo.png') }}" alt="Hawks Marketing logo">
+                          <img src="{{ asset('assets/images/logo-130.webp') }}" alt="Hawks Marketing logo" width="65" height="65">
                       </a>
                       <!-- ***** Logo End ***** -->
                       <!-- ***** Menu Start ***** -->
@@ -20,7 +20,7 @@
                           <li><a href="{{ route('packages') }}" class="{{ request()->routeIs('packages') ? 'active' : '' }}">Packages</a></li>
                           <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact Us</a></li>
                       </ul>
-                      <a class='menu-trigger' href="javascript:void(0)">
+                      <a class='menu-trigger' href="#" role="button" aria-label="Open menu">
                           <span>Menu</span>
                       </a>
                       <!-- ***** Menu End ***** -->

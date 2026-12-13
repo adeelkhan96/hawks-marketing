@@ -68,7 +68,7 @@
         </a>
         <a href="{{ route('admin.submissions') }}" class="{{ request()->routeIs('admin.submissions') ? 'active' : '' }}" style="position:relative;">
           <i class="fas fa-envelope"></i> Contact Inbox
-          @php $unread = \App\Models\ContactSubmission::whereNull('read_at')->count(); @endphp
+          @php $unread = \App\Models\ContactSubmission::inbox()->whereNull('read_at')->count(); @endphp
           @if($unread > 0)
             <span style="background:#f1a51e; color:#fff; font-size:10px; font-weight:700; padding:1px 6px; border-radius:10px; margin-left:auto;">{{ $unread }}</span>
           @endif

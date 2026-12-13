@@ -6,6 +6,17 @@
 @php use App\Models\PageContent; @endphp
 
 
+@section('head')
+  {{-- LCP: let the browser fetch the first hero image straight from the HTML (it is a CSS background) --}}
+  @php $lcpSlide = \App\Models\BannerSlide::where('active', true)->orderBy('sort_order')->orderBy('id')->first(); @endphp
+  @if($lcpSlide)
+    <link rel="preload" as="image" href="{{ asset($lcpSlide->image) }}" fetchpriority="high"@if($lcpSlide->mobile_image) media="(min-width: 768px)"@endif>
+    @if($lcpSlide->mobile_image)
+    <link rel="preload" as="image" href="{{ asset($lcpSlide->mobile_image) }}" fetchpriority="high" media="(max-width: 767px)">
+    @endif
+  @endif
+@endsection
+
 @section('content')
 
 
@@ -81,10 +92,10 @@
         {{-- Digital Marketing Services --}}
         <div class="col-lg-6 col-md-6 mb-4">
           <div class="service-category-card">
-            <h5>
+            <h3>
               <span class="scc-icon"><i class="fas fa-bullhorn"></i></span>
               <a href="{{ route('our-services') }}#digital-marketing">Digital Marketing Services</a>
-            </h5>
+            </h3>
             <ul>
               <li><a href="{{ route('seo-services') }}">Search Engine Optimization (SEO)</a></li>
               <li><a href="{{ route('social-media') }}">Social Media Marketing &amp; Management</a></li>
@@ -97,10 +108,10 @@
         {{-- Designing --}}
         <div class="col-lg-6 col-md-6 mb-4">
           <div class="service-category-card">
-            <h5>
+            <h3>
               <span class="scc-icon"><i class="fas fa-paintbrush"></i></span>
               <a href="{{ route('our-services') }}#designing">Designing</a>
-            </h5>
+            </h3>
             <ul>
               <li><a href="{{ route('graphic-designing') }}">Graphic Designing</a></li>
               <li><a href="{{ route('ui-ux-designing') }}">UI/UX Designing</a></li>
@@ -114,10 +125,10 @@
         {{-- Branding --}}
         <div class="col-lg-6 col-md-6 mb-4">
           <div class="service-category-card">
-            <h5>
+            <h3>
               <span class="scc-icon"><i class="fas fa-certificate"></i></span>
               <a href="{{ route('our-services') }}#branding">Branding</a>
-            </h5>
+            </h3>
             <ul>
               <li><a href="{{ route('branding-strategy') }}">Branding Strategy Services</a></li>
               <li><a href="{{ route('branding-service') }}">Branding Service</a></li>
@@ -129,10 +140,10 @@
         {{-- IT Solution --}}
         <div class="col-lg-6 col-md-6 mb-4">
           <div class="service-category-card">
-            <h5>
+            <h3>
               <span class="scc-icon"><i class="fas fa-laptop-code"></i></span>
               <a href="{{ route('our-services') }}#it-solution">IT Solution</a>
-            </h5>
+            </h3>
             <ul>
               <li><a href="{{ route('web-development') }}">Website Design and Development</a></li>
               <li><a href="{{ route('custom-website-development') }}">Custom Website Development</a></li>
@@ -145,10 +156,10 @@
         {{-- Content Creation --}}
         <div class="col-lg-6 col-md-6 mb-4">
           <div class="service-category-card">
-            <h5>
+            <h3>
               <span class="scc-icon"><i class="fas fa-pen-nib"></i></span>
               <a href="{{ route('our-services') }}#content-creation">Content Creation</a>
-            </h5>
+            </h3>
             <ul>
               <li><a href="{{ route('social-media-content-marketing') }}">Social Media Content Marketing</a></li>
               <li><a href="{{ route('social-media-content-creation') }}">Social Media Content Creation</a></li>
@@ -161,10 +172,10 @@
         {{-- Other Services --}}
         <div class="col-lg-6 col-md-6 mb-4">
           <div class="service-category-card">
-            <h5>
+            <h3>
               <span class="scc-icon"><i class="fas fa-handshake"></i></span>
               <a href="{{ route('our-services') }}#other-services">Other Services</a>
-            </h5>
+            </h3>
             <ul>
               <li><a href="{{ route('business-analysis') }}">Business Analysis</a></li>
               <li><a href="{{ route('consultation') }}">Consultation</a></li>
@@ -180,7 +191,7 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-5">
-          <h4>Ready to <em>Accelerate</em> Your <strong>Digital Success?</strong></h4>
+          <h2>Ready to <em>Accelerate</em> Your <strong>Digital Success?</strong></h2>
         </div>
         <div class="col-lg-7">
           <div class="buttons">
@@ -198,8 +209,8 @@
       <div class="row">
         <div class="col-lg-6 offset-lg-3">
           <div class="section-heading">
-            <h6>About Us</h6>
-            <h4>{{ PageContent::getValue('home', 'about', 'heading', 'Know Us Better') }}</h4>
+            <p class="eyebrow">About Us</p>
+            <h2 class="as-h4">{{ PageContent::getValue('home', 'about', 'heading', 'Know Us Better') }}</h2>
           </div>
         </div>
         <div class="col-lg-8">
@@ -326,7 +337,7 @@
         </div>
         <div class="col-lg-4">
           <div class="right-content">
-            <h4>{{ PageContent::getValue('home', 'about', 'right_heading', 'Our Approach') }}</h4>
+            <h2>{{ PageContent::getValue('home', 'about', 'right_heading', 'Our Approach') }}</h2>
             <p><strong>Data-Powered</strong> — {{ PageContent::getValue('home', 'about', 'data_powered', 'Decisions backed by analytics and validated metrics, guaranteeing genuine ROI and continuous expansion.') }}</p>
             <p><strong>Client-Centered</strong> — {{ PageContent::getValue('home', 'about', 'client_centered', 'Your audience, objectives, and marketplace at the heart of every strategy we craft.') }}</p>
             <p><strong>Results-Focused</strong> — {{ PageContent::getValue('home', 'about', 'results_focused', 'Every interaction, view, and transaction contributes to tangible business results for your organization.') }}</p>
@@ -432,7 +443,7 @@
         <div class="col-lg-6 offset-lg-3">
           <div class="section-heading">
             <h6>Testimonials</h6>
-            <h4>What Our Clients Say</h4>
+            <h2 class="as-h4">What Our Clients Say</h2>
           </div>
         </div>
         <div class="col-lg-10 offset-lg-1">
@@ -462,7 +473,7 @@
     <div class="container">
       <div class="text-center mb-4">
         <p style="color:#f1a51e;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">Trusted By</p>
-        <h4 style="color:#fff;font-size:22px;font-weight:700;margin:0;">Our Clients</h4>
+        <h2 style="color:#fff;font-size:22px;font-weight:700;margin:0;">Our Clients</h2>
       </div>
       <div class="owl-carousel owl-clients">
         @if($companies->isNotEmpty())
@@ -490,9 +501,8 @@
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/js/isotope.min.js') }}"></script>
     <script src="{{ asset('assets/js/owl-carousel.js') }}"></script>
-    <script src="{{ asset('assets/js/tabs.js') }}"></script>
     <script src="{{ asset('assets/js/swiper.js') }}"></script>
-    <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
+    <script src="{{ asset('assets/js/custom.js') }}?v=5"></script>
     <script>
         var interleaveOffset = 0.5;
         var bannerCount = {{ $bannerCount > 0 ? $bannerCount : 1 }};

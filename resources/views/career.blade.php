@@ -191,6 +191,6 @@
 @section('js')
   <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
   <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=5"></script>
 @endsection
 

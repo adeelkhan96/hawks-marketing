@@ -147,7 +147,8 @@ Route::get('/website-development', function () {
 Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
-Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
+// 5 submissions per 10 minutes per visitor: enough for a person, not for a spam script.
+Route::post('/contact', [ContactController::class, 'submit'])->middleware('throttle:5,10')->name('contact.submit');
 
 // Individual service pages
 Route::get('/ppc-advertising', fn() => view('ppc-advertising'))->name('ppc-advertising');

@@ -18,11 +18,11 @@ class DashboardController extends Controller
             'admins'             => User::where('role', 'admin')->count(),
             'editors'            => User::where('role', 'editor')->count(),
             'total_contents'     => PageContent::count(),
-            'total_submissions'  => ContactSubmission::count(),
-            'unread_submissions' => ContactSubmission::whereNull('read_at')->count(),
+            'total_submissions'  => ContactSubmission::inbox()->count(),
+            'unread_submissions' => ContactSubmission::inbox()->whereNull('read_at')->count(),
         ];
 
-        $recentSubmissions = ContactSubmission::latest()->limit(6)->get();
+        $recentSubmissions = ContactSubmission::inbox()->latest()->limit(6)->get();
 
         return view('admin.dashboard', compact('stats', 'recentSubmissions'));
     }

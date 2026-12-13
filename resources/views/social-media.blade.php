@@ -148,7 +148,6 @@
   <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
   <script src="{{ asset('assets/js/isotope.min.js') }}"></script>
   <script src="{{ asset('assets/js/owl-carousel.js') }}"></script>
-  <script src="{{ asset('assets/js/tabs.js') }}"></script>
-  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=5"></script>
 @endsection
 

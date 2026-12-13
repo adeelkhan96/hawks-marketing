@@ -5,6 +5,10 @@
 
 @section('head')
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <style>
+    #contact select.contact-select { width: 100%; height: 50px; background-color: #f7f7f7; color: #212741; border-radius: 5px; border: none; padding: 0 15px; font-size: 14px; outline: none; margin-bottom: 30px; appearance: auto; cursor: pointer; }
+    #contact select.contact-select:invalid { color: #6b7280; }
+  </style>
 @endsection
 
 @section('content')
@@ -30,6 +34,12 @@
         <div class="col-lg-10 offset-lg-1">
           <form id="contact" action="{{ route('contact.submit') }}" method="post">
             @csrf
+            {{-- Bot traps: a field people never see, and when the form was opened --}}
+            <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+              <label for="company_website">Leave this field empty</label>
+              <input type="text" name="company_website" id="company_website" tabindex="-1" autocomplete="off" value="">
+            </div>
+            <input type="hidden" name="form_token" value="{{ \Illuminate\Support\Facades\Crypt::encryptString((string) time()) }}">
             @php
               $packages = ['basic' => 'Basic (Rs 30,000/month)', 'standard' => 'Standard (Rs 40,000/month)', 'advanced' => 'Advanced (Rs 55,000/month)', 'premium' => 'Premium (Rs 70,000/month)'];
               $package  = old('package', request('package'));
@@ -57,8 +67,21 @@
               <div class="col-lg-12">
                 <fieldset>
                   <label for="phone" class="visually-hidden">Phone number</label>
-                  <input type="tel" name="phone" id="phone" placeholder="Phone Number..." autocomplete="tel" value="{{ old('phone') }}">
+                  <input type="tel" name="phone" id="phone" placeholder="Phone / WhatsApp Number..." autocomplete="tel" required value="{{ old('phone') }}">
                   @error('phone')<span style="color:#f1a51e; font-size:12px; margin-top:4px; display:block;">{{ $message }}</span>@enderror
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  @php $service = old('service', $package ? 'Monthly Marketing Package' : ''); @endphp
+                  <label for="service" class="visually-hidden">What do you need help with?</label>
+                  <select name="service" id="service" required class="contact-select">
+                    <option value="" disabled {{ $service ? '' : 'selected' }}>What do you need help with?</option>
+                    @foreach(\App\Http\Controllers\ContactController::SERVICES as $opt)
+                      <option value="{{ $opt }}" {{ $service === $opt ? 'selected' : '' }}>{{ $opt }}</option>
+                    @endforeach
+                  </select>
+                  @error('service')<span style="color:#f1a51e; font-size:12px; margin-top:4px; display:block;">{{ $message }}</span>@enderror
                 </fieldset>
               </div>
               <div class="col-lg-12">
@@ -137,7 +160,7 @@
 @section('js')
   <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
   <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=5"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
   @if(session('success'))
   <script>

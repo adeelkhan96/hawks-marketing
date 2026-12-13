@@ -379,7 +379,7 @@ section { margin-top: 0 !important; }
 @section('js')
   <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
   <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=5"></script>
   <script>
   // Smooth scroll for category nav pills
   document.querySelectorAll('a[href^="#"]').forEach(function(a) {
