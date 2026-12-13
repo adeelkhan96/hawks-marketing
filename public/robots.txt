@@ -1,13 +1,17 @@
 User-agent: *
 Allow: /
 
-# Block admin area from all crawlers
+# Admin area and Laravel internals
 Disallow: /admin
-Disallow: /admin/
-
-# Block Laravel internals
 Disallow: /storage/
-Disallow: /vendor/
 Disallow: /.env
+
+# Tracking-parameter duplicates of real pages
+Disallow: /*?utm_
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+
+# AI and search crawlers (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended)
+# are deliberately not blocked.
 
 Sitemap: https://thehawksmarketing.com/sitemap.xml

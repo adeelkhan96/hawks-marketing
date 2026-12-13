@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Ecommerce Stores Built to Sell') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'A great ecommerce store does more than list products — it guides visitors seamlessly from discovery to purchase. Hawks Marketing build fully featured online stores designed to convert browsers into buyers.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'We build fast, secure, and user-friendly ecommerce platforms with complete product management, payment gateway integrations, order tracking, and inventory systems.') }}</p>
         </div>
@@ -85,8 +85,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

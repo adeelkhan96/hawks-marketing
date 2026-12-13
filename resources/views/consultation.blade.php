@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Expert Consultation to Accelerate Your Growth') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'Business consultation involves providing expert guidance to improve business strategy, operations, and growth potential. Hawks Marketing offer strategic recommendations based on market research, data analysis, and industry insights.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'We help businesses identify challenges and implement effective solutions for improvement. We guide decision-making to align with long-term business objectives.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para3', 'We deliver clear, actionable consultation to help businesses achieve measurable and sustainable success.') }}</p>
@@ -86,8 +86,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

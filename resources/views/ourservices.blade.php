@@ -86,12 +86,12 @@ section { margin-top: 0 !important; }
     <div class="container" style="position:relative;z-index:2;">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
-                <p style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
-                    <i class="fas fa-cogs me-2"></i>What We Do
-                </p>
-                <h1 style="color:#fff;font-size:44px;font-weight:800;line-height:1.2;margin-bottom:18px;">
-                    Full-Service<br><span style="color:#f1a51e;">Digital Marketing</span><br>Under One Roof
+                <h1 style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
+                    <i class="fas fa-cogs me-2"></i>{{ \App\Support\Seo::h1('our-services') }}
                 </h1>
+                <div style="color:#fff;font-size:44px;font-weight:800;line-height:1.2;margin-bottom:18px;">
+                    Full-Service<br><span style="color:#f1a51e;">Digital Marketing</span><br>Under One Roof
+                </div>
                 <p style="color:rgba(255,255,255,.72);font-size:16px;line-height:1.8;max-width:480px;margin-bottom:36px;">
                     From search engine rankings to stunning designs and custom-built websites — we cover every pillar of your digital growth.
                 </p>
@@ -377,9 +377,9 @@ section { margin-top: 0 !important; }
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
   <script>
   // Smooth scroll for category nav pills
   document.querySelectorAll('a[href^="#"]').forEach(function(a) {

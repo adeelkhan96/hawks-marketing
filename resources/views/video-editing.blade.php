@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Professional Video Editing That Tells Your Story') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'Video is the most powerful content format for engagement and conversion. Hawks Marketing transform raw footage into polished, compelling videos.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'We edit for every platform and purpose — from short-form social media reels to long-form brand videos and corporate presentations.') }}</p>
         </div>
@@ -85,8 +85,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

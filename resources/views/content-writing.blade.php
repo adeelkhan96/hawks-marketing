@@ -10,7 +10,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Create Your Brand Story with Hawks Marketing') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'Content is king, and our team has perfected the craft of delivering professional content writing services in alignment with your business goals.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'In crowded digital platforms, your business genuinely needs content that makes you stand apart from the rest.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para3', 'From developing memorable phrases and slogans to composing detailed articles; from engaging blog posts to SEO-based content, our content writers handle it all.') }}</p>
@@ -68,7 +68,7 @@
           <div class="service-item">
             <i class="fas fa-pen-nib"></i>
             <h4>{{ PC::getValue($p, 'services', 's5_title', 'Blogs and Articles') }}</h4>
-            <p>{{ PC::getValue($p, 'services', 's5_desc', 'Selecting trending topics and creating convincing titles while delivering on the topic in the best possible way.') }}</p>
+            <p>{{ PC::getValue($p, 'services', 's5_desc', 'Selecting trending topics and creating convincing titles while delivering fully on the topic.') }}</p>
           </div>
         </div>
         <div class="col-lg-6 col-sm-6 col-md-6">
@@ -115,7 +115,7 @@
                 <div class="item">
                   <em>03</em>
                   <h4>{{ PC::getValue($p, 'process', 'step3_title', 'Content Creation') }}</h4>
-                  <p>{{ PC::getValue($p, 'process', 'step3_desc', 'Once the strategy is set, our expert writers create best-suited content for each platform, tailored to your audience and brand voice.') }}</p>
+                  <p>{{ PC::getValue($p, 'process', 'step3_desc', 'Once the strategy is set, our expert writers create well-suited content for each platform, tailored to your audience and brand voice.') }}</p>
                 </div>
               </div>
               <div class="col-lg-6">
@@ -151,11 +151,11 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/isotope.min.js"></script>
-  <script src="assets/js/owl-carousel.js"></script>
-  <script src="assets/js/tabs.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/isotope.min.js') }}"></script>
+  <script src="{{ asset('assets/js/owl-carousel.js') }}"></script>
+  <script src="{{ asset('assets/js/tabs.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

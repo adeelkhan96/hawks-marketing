@@ -72,7 +72,7 @@
       <div class="row">
         <div class="col-lg-6 offset-lg-3">
           <div class="section-heading">
-            <h4>Our Services</h4>
+            <h2 class="as-h4">{{ PageContent::getValue('home', 'services', 'heading', 'Digital Marketing Services in Islamabad') }}</h2>
           </div>
         </div>
       </div>
@@ -321,7 +321,7 @@
               </div>
             </div>
           </div> --}}
-          <h2>{{ PageContent::getValue('home', 'about', 'subheading', 'Hawks Marketing - Results-Driven Digital Marketing Agency') }}</h2>
+          <h1 class="h2">{{ PageContent::getValue('home', 'about', 'subheading', \App\Support\Seo::h1('home')) }}</h1>
           <p style="margin-top: 2rem">{{ PageContent::getValue('home', 'about', 'body', 'With proven track record and industry expertise, Hawks Marketing ranks among the premier digital marketing agencies, empowering organizations with goal-oriented digital strategies. Our talented professionals understand your unique vision and develop customized marketing initiatives that deliver quantifiable growth. We blend innovation, insights, and execution to enhance your brand\'s visibility and performance. At Hawks Marketing, your growth is our mission—we succeed when you thrive.') }}</p>
         </div>
         <div class="col-lg-4">
@@ -341,7 +341,7 @@
       <div class="row">
         <div class="col-lg-7">
           <div class="left-image">
-            <img src="assets/images/calculator-image.png" alt="">
+            <img src="{{ asset('assets/images/calculator-image.png') }}" alt="">
           </div>
         </div>
         <div class="col-lg-5">
@@ -398,25 +398,25 @@
       <div class="row text-center">
         <div class="col-lg-3 col-sm-6">
           <div class="stat-item">
-            <h2>{{ PageContent::getValue('home', 'stats', 'clients_num', '50+') }}</h2>
+            <div class="stat-num">{{ PageContent::getValue('home', 'stats', 'clients_num', '50+') }}</div>
             <p>{{ PageContent::getValue('home', 'stats', 'clients_label', 'Happy Clients') }}</p>
           </div>
         </div>
         <div class="col-lg-3 col-sm-6">
           <div class="stat-item">
-            <h2>{{ PageContent::getValue('home', 'stats', 'projects_num', '100+') }}</h2>
+            <div class="stat-num">{{ PageContent::getValue('home', 'stats', 'projects_num', '100+') }}</div>
             <p>{{ PageContent::getValue('home', 'stats', 'projects_label', 'Projects Completed') }}</p>
           </div>
         </div>
         <div class="col-lg-3 col-sm-6">
           <div class="stat-item">
-            <h2>{{ PageContent::getValue('home', 'stats', 'services_num', '9+') }}</h2>
+            <div class="stat-num">{{ PageContent::getValue('home', 'stats', 'services_num', '9+') }}</div>
             <p>{{ PageContent::getValue('home', 'stats', 'services_label', 'Core Services') }}</p>
           </div>
         </div>
         <div class="col-lg-3 col-sm-6">
           <div class="stat-item">
-            <h2>{{ PageContent::getValue('home', 'stats', 'experience_num', '5+') }}</h2>
+            <div class="stat-num">{{ PageContent::getValue('home', 'stats', 'experience_num', '5+') }}</div>
             <p>{{ PageContent::getValue('home', 'stats', 'experience_label', 'Years Experience') }}</p>
           </div>
         </div>
@@ -426,26 +426,26 @@
 
   @php $testimonials = \App\Models\Testimonial::where('active', true)->orderBy('sort_order')->orderBy('id')->get(); @endphp
   @if($testimonials->isNotEmpty())
-  <section class=”testimonials” id=”testimonials”>
-    <div class=”container”>
-      <div class=”row”>
-        <div class=”col-lg-6 offset-lg-3”>
-          <div class=”section-heading”>
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+          <div class="section-heading">
             <h6>Testimonials</h6>
             <h4>What Our Clients Say</h4>
           </div>
         </div>
-        <div class=”col-lg-10 offset-lg-1”>
-          <div class=”owl-testimonials owl-carousel” style=”position:relative; z-index:5;”>
+        <div class="col-lg-10 offset-lg-1">
+          <div class="owl-testimonials owl-carousel" style="position:relative; z-index:5;">
             @foreach($testimonials as $t)
-            <div class=”item”>
-              <i class=”fa fa-quote-left”></i>
-              <p>”{{ $t->message }}”</p>
+            <div class="item">
+              <i class="fa fa-quote-left"></i>
+              <p>“{{ $t->message }}”</p>
               <h4>{{ $t->name }}</h4>
               <span>{{ $t->position }}</span>
               @if($t->image)
-              <div class=”right-image”>
-                <img src=”{{ asset($t->image) }}” alt=”{{ $t->name }}”>
+              <div class="right-image">
+                <img src="{{ asset($t->image) }}" alt="{{ $t->name }}">
               </div>
               @endif
             </div>
@@ -468,14 +468,14 @@
         @if($companies->isNotEmpty())
           @foreach($companies as $company)
           <div class="item text-center">
-            <img src="{{ asset($company->logo) }}" alt="{{ $company->name }}"
+            <img src="{{ asset($company->logo) }}" alt="{{ $company->name }} logo" loading="lazy"
                  style="max-height:90px;width:auto;max-width:180px;margin:0 auto;display:block;object-fit:contain;opacity:.85;transition:opacity .3s;">
           </div>
           @endforeach
         @else
           @for($i = 0; $i < 6; $i++)
           <div class="item text-center">
-            <img src="{{ asset('assets/images/client-01.png') }}" alt=""
+            <img src="{{ asset('assets/images/client-01.png') }}" alt="" loading="lazy"
                  style="max-height:90px;width:auto;max-width:180px;margin:0 auto;display:block;object-fit:contain;opacity:.85;">
           </div>
           @endfor
@@ -485,16 +485,14 @@
   </section>
 
 @endsection
-  <!-- Scripts -->
-  <!-- Bootstrap core JavaScript -->
   @section('js')
     <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
-    <script src="{{ asset('vendor/bootstrap/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assets/js/isotope.min.js') }}"></script>
     <script src="{{ asset('assets/js/owl-carousel.js') }}"></script>
     <script src="{{ asset('assets/js/tabs.js') }}"></script>
     <script src="{{ asset('assets/js/swiper.js') }}"></script>
-    <script src="{{ asset('assets/js/custom.js?v=3') }}"></script>
+    <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
     <script>
         var interleaveOffset = 0.5;
         var bannerCount = {{ $bannerCount > 0 ? $bannerCount : 1 }};

@@ -1,10 +1,29 @@
 @extends('layouts.base')
-@section('title', ($blog->meta_title ?: $blog->title) . ' | Hawks Marketing')
+@section('title', \App\Support\Seo::blogTitle($blog->meta_title ?: $blog->title))
 @section('meta-title', $blog->meta_title ?: $blog->title)
 @section('meta-description', $blog->meta_description ?: $blog->excerpt ?: '')
 @section('meta-image', $blog->featured_image ? asset($blog->featured_image) : '')
 
 @section('head')
+@php
+  $postUrl     = \App\Support\Seo::canonical();
+  $postSiteUrl = \App\Support\Seo::siteUrl();
+@endphp
+<script type="application/ld+json">
+{!! json_encode(array_filter([
+    '@@context'        => 'https://schema.org',
+    '@@type'           => 'BlogPosting',
+    'headline'         => $blog->title,
+    'description'      => \App\Support\Seo::limitMeta($blog->meta_description ?: strip_tags($blog->excerpt ?? '')),
+    'image'            => $blog->featured_image ? [$postSiteUrl . '/' . ltrim($blog->featured_image, '/')] : null,
+    'datePublished'    => optional($blog->published_at)->toIso8601String(),
+    'dateModified'     => optional($blog->updated_at ?? $blog->published_at)->toIso8601String(),
+    'author'           => ['@@type' => 'Person', 'name' => 'Aashir Khan Jadoon', 'url' => $postSiteUrl . '/about-us'],
+    'publisher'        => ['@@id' => $postSiteUrl . '/#organization'],
+    'inLanguage'       => 'en-PK',
+    'mainEntityOfPage' => ['@@type' => 'WebPage', '@@id' => $postUrl],
+]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+</script>
 <style>
 /* ---- Blog content typography ---- */
 .blog-content h2 { font-size: 22px; font-weight: 800; color: #212741; margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid rgba(241,165,30,.15); }
@@ -57,11 +76,9 @@
   {{-- Hero image --}}
   @if($blog->featured_image)
   <div style="height:460px;overflow:hidden;">
-    <img src="{{ asset($blog->featured_image) }}" alt="{{ $blog->title }}"
+    <img src="{{ asset($blog->featured_image) }}" alt="{{ \Illuminate\Support\Str::limit($blog->title, 90) }}"
          style="width:100%;height:100%;object-fit:cover;">
   </div>
-  @else
-  <div style="height:220px;background:linear-gradient(135deg,#212741 0%,#2d3561 100%);"></div>
   @endif
 
   {{-- Article --}}
@@ -102,7 +119,7 @@
   {{-- Full-bleed billboard --}}
   <div style="position:relative;min-height:500px;display:flex;align-items:flex-end;overflow:hidden;">
     @if($blog->featured_image)
-      <img src="{{ asset($blog->featured_image) }}" alt="{{ $blog->title }}"
+      <img src="{{ asset($blog->featured_image) }}" alt="{{ \Illuminate\Support\Str::limit($blog->title, 90) }}"
            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     @endif
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(33,39,65,.95) 0%,rgba(33,39,65,.5) 50%,transparent 100%);"></div>
@@ -166,7 +183,7 @@
         {{-- Main content --}}
         <div class="col-lg-8">
           @if($blog->featured_image)
-          <img src="{{ asset($blog->featured_image) }}" alt="{{ $blog->title }}"
+          <img src="{{ asset($blog->featured_image) }}" alt="{{ \Illuminate\Support\Str::limit($blog->title, 90) }}"
                style="width:100%;height:320px;object-fit:cover;border-radius:14px;margin-bottom:32px;box-shadow:0 8px 32px rgba(33,39,65,.12);">
           @endif
 
@@ -210,7 +227,7 @@
             @foreach($recentBlogs as $recent)
             <a href="{{ route('blog.show', $recent->slug) }}" class="recent-post-item">
               @if($recent->featured_image)
-                <img src="{{ asset($recent->featured_image) }}" alt="" class="rpi-thumb">
+                <img src="{{ asset($recent->featured_image) }}" alt="" class="rpi-thumb" loading="lazy">
               @else
                 <div class="rpi-thumb-placeholder"><i class="fas fa-newspaper" style="font-size:18px;color:rgba(255,255,255,.3);"></i></div>
               @endif
@@ -241,6 +258,29 @@
 
 @endif
 
+{{-- Parent service page + packages (internal linking) --}}
+@php $parent = \App\Support\Seo::blogParent($blog->slug); @endphp
+<section style="background:#fff;padding:0 0 60px;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        @if($parent && Route::has($parent[0]))
+        <p style="font-size:15px;color:#4b5563;margin:0;">
+          Need help with this? See how our <a href="{{ route($parent[0]) }}" style="color:#f1a51e;font-weight:700;">{{ $parent[1] }}</a> team can do it for you.
+        </p>
+        @endif
+        <div class="packages-callout">
+          <div>
+            <strong>Monthly packages from Rs 30,000</strong>
+            Four fixed packages for small and medium businesses. Ad spend is billed separately.
+          </div>
+          <a href="{{ route('packages') }}">See our monthly packages</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 {{-- Related posts footer strip --}}
 @if($recentBlogs->isNotEmpty() && $blog->layout !== 'magazine')
 <section style="background:#f8f9fc;padding:60px 0;">
@@ -256,7 +296,7 @@
           <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(33,39,65,.07);height:100%;transition:all .3s;">
             <div style="height:160px;overflow:hidden;">
               @if($recent->featured_image)
-                <img src="{{ asset($recent->featured_image) }}" alt="{{ $recent->title }}" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;">
+                <img src="{{ asset($recent->featured_image) }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;">
               @else
                 <div style="width:100%;height:100%;background:linear-gradient(135deg,#212741,#2d3561);display:flex;align-items:center;justify-content:center;">
                   <i class="fas fa-newspaper" style="font-size:32px;color:rgba(255,255,255,.2);"></i>
@@ -280,8 +320,8 @@
 @endsection
 
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

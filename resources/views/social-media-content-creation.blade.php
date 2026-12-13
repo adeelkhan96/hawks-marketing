@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Social Media Content Creation at Scale') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'Consistent, high-quality content is what separates brands that grow from brands that stagnate. Hawks Marketing produce a steady stream of engaging social media content.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', "We handle the full creation process: ideation, scripting, design, and scheduling. Every piece of content is crafted to align with your brand voice and perform well on each platform's algorithm.") }}</p>
         </div>
@@ -85,8 +85,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

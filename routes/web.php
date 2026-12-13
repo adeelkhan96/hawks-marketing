@@ -21,6 +21,7 @@ Route::get('/sitemap.xml', function () {
         ['url' => '/career',                        'priority' => '0.7', 'freq' => 'weekly'],
         ['url' => '/blogs',                         'priority' => '0.8', 'freq' => 'daily'],
         ['url' => '/contact',                       'priority' => '0.8', 'freq' => 'monthly'],
+        ['url' => '/packages',                      'priority' => '0.9', 'freq' => 'monthly'],
         // Digital Marketing
         ['url' => '/seo-services',                  'priority' => '0.8', 'freq' => 'monthly'],
         ['url' => '/social-media-management',       'priority' => '0.8', 'freq' => 'monthly'],
@@ -34,7 +35,6 @@ Route::get('/sitemap.xml', function () {
         ['url' => '/logo-designing',                'priority' => '0.7', 'freq' => 'monthly'],
         // IT
         ['url' => '/website-development',           'priority' => '0.8', 'freq' => 'monthly'],
-        ['url' => '/web-development',               'priority' => '0.8', 'freq' => 'monthly'],
         ['url' => '/app-development',               'priority' => '0.7', 'freq' => 'monthly'],
         ['url' => '/custom-website-development',    'priority' => '0.7', 'freq' => 'monthly'],
         ['url' => '/ecommerce-development',         'priority' => '0.7', 'freq' => 'monthly'],
@@ -58,9 +58,31 @@ Route::get('/sitemap.xml', function () {
     $xml  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
+    // lastmod for static pages = the newer of the view file and the page's editable content
+    $routesByPath = collect(\App\Support\Seo::config('pages'))->mapWithKeys(fn ($cfg, $name) => [
+        Route::has($name) ? parse_url(route($name), PHP_URL_PATH) ?: '/' : $name => $cfg,
+    ]);
+    $contentUpdated = \App\Models\PageContent::query()
+        ->selectRaw('page, MAX(updated_at) as updated')->groupBy('page')->pluck('updated', 'page');
+    $lastmodFor = function (string $url) use ($routesByPath, $contentUpdated) {
+        $times = [filemtime(resource_path('views/layouts/base.blade.php'))];
+        $cfg   = $routesByPath[$url] ?? null;
+        // the route closure's view file, e.g. /website-development -> web-development.blade.php
+        $view  = $cfg ? resource_path('views/' . str_replace('.', '/', $cfg['view'] ?? $cfg['page']) . '.blade.php') : null;
+        if ($view && is_file($view)) {
+            $times[] = filemtime($view);
+        }
+        if ($cfg && isset($contentUpdated[$cfg['page']])) {
+            $times[] = strtotime($contentUpdated[$cfg['page']]);
+        }
+
+        return date(DATE_ATOM, max($times));
+    };
+
     foreach ($staticPages as $page) {
         $xml .= "  <url>\n";
         $xml .= "    <loc>{$baseUrl}{$page['url']}</loc>\n";
+        $xml .= "    <lastmod>{$lastmodFor($page['url'])}</lastmod>\n";
         $xml .= "    <changefreq>{$page['freq']}</changefreq>\n";
         $xml .= "    <priority>{$page['priority']}</priority>\n";
         $xml .= "  </url>\n";
@@ -69,7 +91,7 @@ Route::get('/sitemap.xml', function () {
     foreach ($blogs as $blog) {
         $xml .= "  <url>\n";
         $xml .= "    <loc>{$baseUrl}/blogs/{$blog->slug}</loc>\n";
-        $xml .= "    <lastmod>{$blog->published_at->toAtomString()}</lastmod>\n";
+        $xml .= "    <lastmod>" . ($blog->updated_at ?? $blog->published_at)->toAtomString() . "</lastmod>\n";
         $xml .= "    <changefreq>monthly</changefreq>\n";
         $xml .= "    <priority>0.7</priority>\n";
         $xml .= "  </url>\n";
@@ -78,6 +100,7 @@ Route::get('/sitemap.xml', function () {
     foreach ($jobs as $job) {
         $xml .= "  <url>\n";
         $xml .= "    <loc>{$baseUrl}/career/{$job->id}</loc>\n";
+        $xml .= "    <lastmod>" . ($job->updated_at ?? now())->toAtomString() . "</lastmod>\n";
         $xml .= "    <changefreq>weekly</changefreq>\n";
         $xml .= "    <priority>0.6</priority>\n";
         $xml .= "  </url>\n";
@@ -87,6 +110,16 @@ Route::get('/sitemap.xml', function () {
 
     return response($xml, 200)->header('Content-Type', 'application/xml');
 })->name('sitemap');
+
+// Served by Laravel only while public_html has no robots.txt of its own (the web server serves
+// the real file first once the cPanel deploy copies it).
+Route::get('/robots.txt', fn () => response(file_get_contents(base_path('public/robots.txt')) ?: '', 200)
+    ->header('Content-Type', 'text/plain'))->name('robots');
+
+// Dead URL that was in the sitemap: the web development company page owns this keyword.
+Route::permanentRedirect('/web-development', '/website-development');
+
+Route::get('/packages', fn () => view('packages'))->name('packages');
 Route::get('/about-us', function () {
     return view('aboutus');
 })->name('about-us');
@@ -138,7 +171,14 @@ Route::get('/consultation', fn() => view('consultation'))->name('consultation');
 
 Route::get('/clients', function () {
     $stories = \App\Models\ClientStory::active()->orderBy('sort_order')->orderBy('id')->get();
-    return view('clients', compact('stories'));
+    $caseStudies = \App\Models\Blog::published()
+        ->where(function ($q) {
+            foreach (\App\Support\Seo::config('case_studies', []) as $prefix) {
+                $q->orWhere('slug', 'like', $prefix . '%');
+            }
+        })
+        ->latest('published_at')->get();
+    return view('clients', compact('stories', 'caseStudies'));
 })->name('clients');
 
 Route::get('/career', function () {

@@ -27,14 +27,14 @@
     <div class="container" style="position:relative;z-index:2;">
         <div class="row align-items-center g-5">
             <div class="col-lg-7">
-                <p style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
-                    <i class="fas fa-trophy me-2"></i>Client Success Stories
-                </p>
-                <h1 style="color:#fff;font-size:44px;font-weight:800;line-height:1.2;margin-bottom:18px;">
-                    Real Results for<br><span style="color:#f1a51e;">Real Businesses</span>
+                <h1 style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
+                    <i class="fas fa-trophy me-2"></i>{{ \App\Support\Seo::h1('clients') }}
                 </h1>
+                <div style="color:#fff;font-size:44px;font-weight:800;line-height:1.2;margin-bottom:18px;">
+                    Real Results for<br><span style="color:#f1a51e;">Real Businesses</span>
+                </div>
                 <p style="color:rgba(255,255,255,.72);font-size:16px;line-height:1.8;max-width:520px;margin-bottom:32px;">
-                    We don't just run campaigns — we build growth engines. Explore how Hawks Marketing has helped businesses across Pakistan and beyond achieve measurable, lasting results.
+                    {{ \App\Models\PageContent::getValue('clients', 'intro', 'text', 'Hawks Marketing works with businesses in Islamabad, Rawalpindi and across Pakistan — from skincare and retail brands to e-commerce stores and service businesses. Here is what we delivered for them.') }}
                 </p>
                 <a href="{{ route('contact') }}" style="display:inline-flex;align-items:center;gap:10px;background:#f1a51e;color:#fff;padding:14px 30px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;">
                     Start Your Success Story <i class="fas fa-arrow-right"></i>
@@ -222,6 +222,29 @@
             @endforeach
         </div>
 
+        @if($caseStudies->isNotEmpty())
+        {{-- Case studies published on the blog --}}
+        <div class="section-heading" style="margin:24px 0 40px;">
+            <h6>CASE STUDIES</h6>
+            <h2 class="as-h4">What We Delivered for Our Clients</h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            @foreach($caseStudies as $cs)
+            <div class="col-md-6">
+                <a href="{{ route('blog.show', $cs->slug) }}" style="display:block;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(33,39,65,.08);text-decoration:none;height:100%;">
+                    @if($cs->featured_image)
+                    <img src="{{ asset($cs->featured_image) }}" alt="{{ \Illuminate\Support\Str::limit($cs->title, 90) }}" loading="lazy" style="width:100%;height:220px;object-fit:cover;">
+                    @endif
+                    <div style="padding:24px;">
+                        <span style="color:#f1a51e;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Case Study</span>
+                        <h3 style="color:#212741;font-size:19px;font-weight:800;line-height:1.4;margin:8px 0 10px;">{{ $cs->title }}</h3>
+                        @if($cs->excerpt)<p style="color:#6b7280;font-size:14px;line-height:1.7;margin:0;">{{ \Illuminate\Support\Str::limit($cs->excerpt, 160) }}</p>@endif
+                    </div>
+                </a>
+            </div>
+            @endforeach
+        </div>
+        @else
         {{-- Placeholder message --}}
         <div class="text-center py-5" style="background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(33,39,65,.06);">
             <div style="width:80px;height:80px;background:rgba(241,165,30,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
@@ -235,6 +258,7 @@
                 Talk to Our Team <i class="fas fa-arrow-right"></i>
             </a>
         </div>
+        @endif
 
     </div>
 </section>
@@ -288,8 +312,8 @@
 @endsection
 
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

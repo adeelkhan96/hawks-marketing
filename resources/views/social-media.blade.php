@@ -10,7 +10,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Leveraging Social Media For Remarkable Growth') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'Social media is the most critical marketing tool today and understanding how to utilize it effectively is essential to achieving excellent results.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'Hawks Marketing\'s social media management services help you reach the proper target audience and boost awareness of your company.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para3', 'Regardless of how many social networks a company uses, social media management is a vital element of any marketing plan.') }}</p>
@@ -101,7 +101,7 @@
                 <div class="item">
                   <em>02</em>
                   <h4>{{ PC::getValue($p, 'process', 'step2_title', 'Audience & Platform') }}</h4>
-                  <p>{{ PC::getValue($p, 'process', 'step2_desc', 'We build strategic audience profiles and identify the optimal platforms to achieve the best return on your time and investment.') }}</p>
+                  <p>{{ PC::getValue($p, 'process', 'step2_desc', 'We build strategic audience profiles and identify the optimal platforms to get a strong return on your time and investment.') }}</p>
                 </div>
               </div>
               <div class="col-lg-6">
@@ -144,11 +144,11 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/isotope.min.js"></script>
-  <script src="assets/js/owl-carousel.js"></script>
-  <script src="assets/js/tabs.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/isotope.min.js') }}"></script>
+  <script src="{{ asset('assets/js/owl-carousel.js') }}"></script>
+  <script src="{{ asset('assets/js/tabs.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Blog Writing That Builds Authority and Drives Traffic') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'Well-written, well-researched blog content establishes your brand as an industry authority, improves your SEO rankings, and drives consistent organic traffic to your website.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'Hawks Marketing produce professional blog articles tailored to your industry, audience, and keyword strategy. Every article is thoroughly researched, clearly structured, and written in your brand voice.') }}</p>
         </div>
@@ -85,8 +85,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

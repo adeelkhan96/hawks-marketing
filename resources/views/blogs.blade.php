@@ -12,12 +12,12 @@
   <div class="container" style="position:relative;z-index:2;">
     <div class="row">
       <div class="col-lg-8">
-        <p style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
-          <i class="fas fa-newspaper me-2"></i>Hawks Marketing Blog
-        </p>
-        <h1 style="color:#fff;font-size:42px;font-weight:800;line-height:1.2;margin-bottom:16px;">
-          Insights &amp; Strategies for <span style="color:#f1a51e;">Digital Growth</span>
+        <h1 style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
+            <i class="fas fa-newspaper me-2"></i>{{ \App\Support\Seo::h1('blogs') }}
         </h1>
+        <div style="color:#fff;font-size:42px;font-weight:800;line-height:1.2;margin-bottom:16px;">
+          Insights &amp; Strategies for <span style="color:#f1a51e;">Digital Growth</span>
+        </div>
         <p style="color:rgba(255,255,255,.7);font-size:16px;line-height:1.7;max-width:520px;">
           Expert tips on SEO, social media marketing, branding, and business growth — straight from the Hawks Marketing team.
         </p>
@@ -93,7 +93,7 @@
             {{-- Image --}}
             <div style="height:200px;overflow:hidden;position:relative;">
               @if($blog->featured_image)
-                <img src="{{ asset($blog->featured_image) }}" alt="{{ $blog->title }}"
+                <img src="{{ asset($blog->featured_image) }}" alt="{{ $blog->title }}" loading="lazy"
                      style="width:100%;height:100%;object-fit:cover;transition:transform .4s;">
               @else
                 <div style="width:100%;height:100%;background:linear-gradient(135deg,#212741 0%,#2d3561 60%,rgba(241,165,30,.3) 100%);display:flex;align-items:center;justify-content:center;">
@@ -143,8 +143,8 @@
 @endsection
 
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

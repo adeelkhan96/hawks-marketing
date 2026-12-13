@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Business Analysis That Turns Data into Growth') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', "Business analysis involves evaluating a company's operations, market position, and performance to identify growth opportunities. Hawks Marketing analyze data, audience behavior, and market trends.") }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'We identify strengths, weaknesses, and gaps affecting business performance. We assess competitors to understand positioning and improve market advantage.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para3', 'We deliver structured analysis that supports sustainable business growth and better planning.') }}</p>
@@ -86,8 +86,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

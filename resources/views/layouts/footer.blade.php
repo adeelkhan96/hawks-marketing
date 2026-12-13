@@ -6,8 +6,8 @@
       {{-- Brand --}}
       <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
         <div class="footer-brand">
-          <a href="{{ route('home') }}">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Hawks Marketing" class="footer-logo">
+          <a href="{{ route('home') }}" aria-label="Hawks Marketing home">
+            <img src="{{ asset('assets/images/logo.png') }}" alt="" class="footer-logo" loading="lazy">
           </a>
           <p class="footer-tagline">Connecting Brands To The Future</p>
           <div class="footer-social">
@@ -28,6 +28,7 @@
           <li><a href="{{ route('clients') }}">Clients</a></li>
           <li><a href="{{ route('career') }}">Career</a></li>
           <li><a href="{{ route('blogs') }}">Blogs</a></li>
+          <li><a href="{{ route('packages') }}">Packages</a></li>
           <li><a href="{{ route('contact') }}">Contact Us</a></li>
         </ul>
       </div>
@@ -64,22 +65,23 @@
       {{-- Contact --}}
       <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
         <h5 class="footer-col-heading">Contact Us</h5>
+        @php $nap = \App\Support\Seo::config('nap'); @endphp
         <ul class="footer-contact-list">
           <li>
-            <i class="fas fa-phone-alt"></i>
-            <a href="tel:+923369864931">+92 336 986 4931</a>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>{{ $nap['address'] }}</span>
           </li>
           <li>
             <i class="fas fa-phone-alt"></i>
-            <a href="tel:+923135934637">+92 313 593 4637</a>
+            <span>Phone: <a href="tel:{{ $nap['phone_e164'] }}">{{ $nap['phone'] }}</a></span>
+          </li>
+          <li>
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp: <a href="{{ $nap['whatsapp_url'] }}" target="_blank" rel="noopener">{{ $nap['whatsapp'] }}</a></span>
           </li>
           <li>
             <i class="fas fa-envelope"></i>
-            <a href="mailto:info@thehawksmarketing.com">info@thehawksmarketing.com</a>
-          </li>
-          <li>
-            <i class="fas fa-envelope"></i>
-            <a href="mailto:Hawksmarketing2025@gmail.com">Hawksmarketing2025@gmail.com</a>
+            <a href="mailto:{{ $nap['email'] }}">{{ $nap['email'] }}</a>
           </li>
         </ul>
       </div>

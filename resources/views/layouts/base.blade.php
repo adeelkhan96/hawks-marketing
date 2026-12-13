@@ -19,16 +19,23 @@
     @endif
 
     @php
-        $metaTitle       = trim(strip_tags($__env->yieldContent('meta-title') ?: $__env->yieldContent('title') ?: 'Hawks Marketing'));
-        $metaDescription = trim(strip_tags($__env->yieldContent('meta-description') ?: 'Hawks Marketing — A results-driven digital marketing agency offering SEO, social media management, content writing, PPC, and custom web development.'));
+        // @section('x', '...') stores its value already HTML-escaped; decode once so {{ }} below
+        // escapes exactly once (this is what printed &#039; in titles and metas).
+        $yielded = fn ($name) => html_entity_decode(trim(strip_tags($__env->yieldContent($name))), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        $pageTitle       = \App\Support\Seo::value('title', $yielded('title') ?: 'Hawks Marketing');
+        $metaTitle       = \App\Support\Seo::page() ? $pageTitle : ($yielded('meta-title') ?: $pageTitle);
+        $metaDescription = \App\Support\Seo::limitMeta(\App\Support\Seo::value('meta_description', $yielded('meta-description') ?: 'Hawks Marketing is a digital marketing agency in Islamabad helping businesses across Pakistan with SEO, social media, ads and websites since 2019.'));
         $metaImage       = $__env->yieldContent('meta-image') ?: asset('assets/images/logo.png');
-        $canonicalUrl    = url()->current();
+        $canonicalUrl    = \App\Support\Seo::canonical();
+        $nap             = \App\Support\Seo::config('nap');
+        $siteUrl         = \App\Support\Seo::siteUrl();
     @endphp
 
-    <title>@yield('title')</title>
+    <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="author" content="Hawks Marketing">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="{{ $canonicalUrl }}">
 
     <!-- Favicon -->
@@ -49,27 +56,85 @@
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image"       content="{{ $metaImage }}">
 
-    <!-- Schema.org JSON-LD: Organization -->
+    <!-- Schema.org JSON-LD: Organization (one @id, literal production host on every page).
+         Opening hours and geo coordinates are left out until confirmed against Google Business Profile. -->
     <script type="application/ld+json">
-    {
-      "@@context": "https://schema.org",
-      "@@type": "MarketingAgency",
-      "name": "Hawks Marketing",
-      "url": "{{ url('/') }}",
-      "logo": "{{ asset('assets/images/logo.png') }}",
-      "description": "Hawks Marketing is a results-driven digital marketing agency offering SEO, social media management, content writing, PPC, and custom web development.",
-      "contactPoint": {
-        "@@type": "ContactPoint",
-        "contactType": "customer service",
-        "url": "{{ route('contact') }}"
-      },
-      "sameAs": [
-        "https://www.instagram.com/hawksmarketing.pk",
-        "https://www.facebook.com/profile.php?id=61577364703717",
-        "https://www.linkedin.com/company/the-hawks-marketing"
-      ]
-    }
+    {!! json_encode([
+        '@@context'      => 'https://schema.org',
+        '@@type'         => ['ProfessionalService', 'LocalBusiness'],
+        '@@id'           => $siteUrl . '/#organization',
+        'name'          => $nap['name'],
+        'alternateName' => 'The Hawks Marketing',
+        'url'           => $siteUrl,
+        'logo'          => $siteUrl . '/assets/images/logo.png',
+        'image'         => $siteUrl . '/assets/images/logo.png',
+        'description'   => 'Hawks Marketing is a digital marketing agency in Islamabad, Pakistan, offering SEO, social media management, Google and Meta advertising, web development, logo design and branding for small and medium businesses.',
+        'telephone'     => $nap['phone_e164'],
+        'email'         => $nap['email'],
+        'contactPoint'  => [[
+            '@@type'       => 'ContactPoint',
+            'contactType' => 'customer service',
+            'name'        => 'WhatsApp',
+            'telephone'   => '+923135934637',
+            'url'         => $nap['whatsapp_url'],
+            'areaServed'  => 'PK',
+        ]],
+        'foundingDate'  => '2019',
+        'priceRange'    => 'Rs 30,000 - Rs 70,000 per month',
+        'address'       => [
+            '@@type'           => 'PostalAddress',
+            'streetAddress'   => $nap['street'],
+            'addressLocality' => $nap['city'],
+            'addressRegion'   => 'Islamabad Capital Territory',
+            'postalCode'      => $nap['postcode'],
+            'addressCountry'  => 'PK',
+        ],
+        'areaServed'    => [
+            ['@@type' => 'City', 'name' => 'Islamabad'],
+            ['@@type' => 'City', 'name' => 'Rawalpindi'],
+            ['@@type' => 'Country', 'name' => 'Pakistan'],
+        ],
+        'sameAs'        => [
+            'https://www.instagram.com/hawksmarketing.pk',
+            'https://www.facebook.com/profile.php?id=61577364703717',
+            'https://www.linkedin.com/company/the-hawks-marketing',
+        ],
+        'founder'       => ['@@type' => 'Person', 'name' => 'Aashir Khan Jadoon', 'jobTitle' => 'Founder & CEO'],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
     </script>
+
+    @php $seoPage = \App\Support\Seo::page(); $seoRoute = optional(request()->route())->getName(); @endphp
+    @if($seoPage && $seoRoute !== 'home')
+    <!-- Schema.org JSON-LD: BreadcrumbList{{ isset($seoPage['service']) ? ' + Service' : '' }} -->
+    <script type="application/ld+json">
+    {!! json_encode(array_values(array_filter([
+        [
+            '@@context'        => 'https://schema.org',
+            '@@type'           => 'BreadcrumbList',
+            'itemListElement' => array_values(array_filter([
+                ['@@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $siteUrl . '/'],
+                isset($seoPage['service'])
+                    ? ['@@type' => 'ListItem', 'position' => 2, 'name' => 'Our Services', 'item' => $siteUrl . '/our-services']
+                    : null,
+                ['@@type' => 'ListItem', 'position' => isset($seoPage['service']) ? 3 : 2, 'name' => $seoPage['crumb'] ?? $pageTitle, 'item' => $canonicalUrl],
+            ])),
+        ],
+        isset($seoPage['service']) ? [
+            '@@context'    => 'https://schema.org',
+            '@@type'       => 'Service',
+            'name'        => $seoPage['service'],
+            'url'         => $canonicalUrl,
+            'description' => $metaDescription,
+            'provider'    => ['@@id' => $siteUrl . '/#organization'],
+            'areaServed'  => [
+                ['@@type' => 'City', 'name' => 'Islamabad'],
+                ['@@type' => 'City', 'name' => 'Rawalpindi'],
+                ['@@type' => 'Country', 'name' => 'Pakistan'],
+            ],
+        ] : null,
+    ])), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    </script>
+    @endif
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -78,7 +143,7 @@
 
 
     <!-- Additional CSS Files -->
-<link rel="stylesheet" href="{{ asset('assets/css/fontawesome.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="{{ asset('assets/css/templatemo-574-mexant.css') }}?v=2">
 <link rel="stylesheet" href="{{ asset('assets/css/owl.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
@@ -368,13 +433,69 @@ header nav a.active { color: #f1a51e !important; }
   color: rgba(255,255,255,0.7) !important;
 }
 .hawks-footer .footer-social a:hover { background: #f1a51e !important; border-color: #f1a51e !important; color: #fff !important; }
+
+/* =====================================================
+   SEO audit (Dec 2026) — inline because public_html assets only refresh on a full deploy
+   ===================================================== */
+html { scroll-padding-top: 96px; }
+
+/* One H1 per page: promoted headings keep the look of the h3/h4/h2 they replaced */
+.intro-section h1 { font-size: 28px; font-weight: 700; color: #212741; margin-bottom: 20px; line-height: 1.4; }
+.section-heading h1 { margin-top: 10px; line-height: 40px; font-size: 36px; font-weight: 700; color: #212741; }
+.section-heading h2.as-h4 { margin-top: 10px; line-height: 40px; font-size: 36px; font-weight: 700; text-transform: capitalize; color: #212741; }
+.services-grid-section .section-heading h2.as-h4 { color: #fff !important; }
+.stats-section .stat-item .stat-num { font-size: 52px; font-weight: 700; color: #f1a51e; margin-bottom: 8px; line-height: 1; }
+.hero-subline { display: block; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #f1a51e; margin-bottom: 10px; }
+
+/* Mobile drawer: the template hides the last item (Contact Us) below 992px — show it as the accent button */
+@media (max-width: 992px) {
+  .header-area .main-nav .nav li:last-child { display: block !important; }
+  .header-area .main-nav .nav li:last-child a { display: block !important; background: #f1a51e !important; color: #fff !important; border-radius: 0 !important; padding: 0 !important; }
+}
+
+/* Tap targets of at least 44x44 on touch screens */
+.hawks-footer .footer-social a { min-width: 44px; min-height: 44px; display: inline-flex !important; align-items: center; justify-content: center; }
+.hawks-footer .footer-contact-list li a { display: inline-block; padding: 6px 0; }
+.hawks-footer .footer-links li a { display: inline-block; padding: 5px 0; }
+.header-area .main-nav .menu-trigger { min-width: 44px; min-height: 44px; }
+
+/* Related services / packages call-out (internal linking) */
+.related-services { background: #f8f9fc; padding: 70px 0; }
+.related-services .rs-card { display: block; background: #fff; border-radius: 12px; padding: 24px; height: 100%; border-left: 4px solid #f1a51e; box-shadow: 0 4px 20px rgba(33,39,65,.06); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.related-services .rs-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(33,39,65,.12); }
+.related-services .rs-card span { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #f1a51e; margin-bottom: 6px; }
+.related-services .rs-card strong { color: #212741; font-size: 17px; }
+.packages-callout { background: #212741; border-radius: 14px; padding: 28px 32px; margin-top: 40px; color: rgba(255,255,255,.8); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.packages-callout strong { color: #fff; font-size: 18px; display: block; margin-bottom: 4px; }
+.packages-callout a { background: #f1a51e; color: #fff !important; padding: 12px 24px; border-radius: 8px; font-weight: 700; text-decoration: none !important; white-space: nowrap; }
+.packages-callout a:hover { background: #d4901a; }
 </style>
   </head>
 
   <body class="@yield('body-class')">
     @include('layouts.header')
     @yield('content')
+    @if(!empty($seoPage['related']))
+      @include('partials.related-services', ['related' => $seoPage['related']])
+    @endif
     @include('layouts.footer')
     @yield('js')
+    <script>
+      // GTM lead events (D20): phone and WhatsApp taps, package buttons. Contact form success
+      // pushes generate_lead from the contact page itself.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        window.dataLayer = window.dataLayer || [];
+        if (href.indexOf('tel:') === 0) {
+          window.dataLayer.push({ event: 'tel_click', link_url: href });
+        } else if (href.indexOf('wa.me/') !== -1) {
+          window.dataLayer.push({ event: 'whatsapp_click', link_url: href });
+        } else if (a.hasAttribute('data-package')) {
+          window.dataLayer.push({ event: 'package_cta_click', package_tier: a.getAttribute('data-package') });
+        }
+      });
+    </script>
   </body>
 </html>

@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Mobile Apps That Engage Users and Drive Growth') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'App development involves creating functional and user-focused mobile applications for Android and iOS platforms. Hawks Marketing develop custom applications tailored to business needs, ensuring performance, scalability, and security.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'We design intuitive interfaces that provide smooth navigation and a seamless user experience. We build both front-end and back-end systems to ensure complete functionality and reliability.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para3', 'We deliver high-quality mobile applications that enhance user engagement and support business growth.') }}</p>
@@ -86,8 +86,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

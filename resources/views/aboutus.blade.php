@@ -84,12 +84,12 @@
     <div class="container" style="position:relative;z-index:2;">
         <div class="row align-items-center g-5">
             <div class="col-lg-7">
-                <p style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
-                    <i class="fas fa-info-circle me-2"></i>Who We Are
-                </p>
-                <h1 style="color:#fff;font-size:46px;font-weight:800;line-height:1.2;margin-bottom:18px;">
-                    Building Brands.<br>Driving <span style="color:#f1a51e;">Real Growth.</span>
+                <h1 style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
+                    <i class="fas fa-info-circle me-2"></i>{{ \App\Support\Seo::h1('about-us') }}
                 </h1>
+                <div style="color:#fff;font-size:46px;font-weight:800;line-height:1.2;margin-bottom:18px;">
+                    Building Brands.<br>Driving <span style="color:#f1a51e;">Real Growth.</span>
+                </div>
                 <p style="color:rgba(255,255,255,.72);font-size:16px;line-height:1.8;max-width:520px;margin-bottom:32px;">
                     {{ PC::getValue($p, 'company', 'para1', 'Hawks Marketing is a full-service digital marketing agency established in 2024, with operational experience dating back to 2019.') }}
                 </p>
@@ -396,8 +396,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

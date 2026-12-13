@@ -9,7 +9,7 @@ class ContentEditor extends Component
 {
     public string $selectedPage = 'home';
     public array $pageGroups = [
-        'General'           => ['home', 'about', 'contact', 'our-services'],
+        'General'           => ['home', 'about', 'contact', 'our-services', 'clients', 'career', 'blogs', 'packages'],
         'Digital Marketing' => ['seo-services', 'social-media', 'ppc-advertising', 'google-meta-advertising'],
         'Designing'         => ['graphic-designing', 'ui-ux-designing', 'video-editing', 'social-media-design', 'logo-designing'],
         'Branding'          => ['branding-strategy', 'branding-service', 'brand-manual'],

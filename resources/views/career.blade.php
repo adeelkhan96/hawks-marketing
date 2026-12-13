@@ -31,12 +31,12 @@
     <div class="container" style="position:relative;z-index:2;">
         <div class="row align-items-center g-5">
             <div class="col-lg-7">
-                <p style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
-                    <i class="fas fa-briefcase me-2"></i>We're Hiring
-                </p>
-                <h1 style="color:#fff;font-size:44px;font-weight:800;line-height:1.2;margin-bottom:18px;">
-                    Build Your Career at<br><span style="color:#f1a51e;">Hawks Marketing</span>
+                <h1 style="color:#f1a51e;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">
+                    <i class="fas fa-briefcase me-2"></i>{{ \App\Support\Seo::h1('career') }}
                 </h1>
+                <div style="color:#fff;font-size:44px;font-weight:800;line-height:1.2;margin-bottom:18px;">
+                    Build Your Career at<br><span style="color:#f1a51e;">Hawks Marketing</span>
+                </div>
                 <p style="color:rgba(255,255,255,.72);font-size:16px;line-height:1.8;max-width:540px;margin-bottom:32px;">
                     Join a fast-growing digital marketing agency where your work drives real results for real clients. We invest in people who are passionate, hungry to learn, and ready to make an impact.
                 </p>
@@ -72,7 +72,7 @@
             @foreach([
                 ['fas fa-chart-line','Measurable Impact','Every campaign you work on drives real results for real businesses. Your work matters here.'],
                 ['fas fa-graduation-cap','Continuous Learning','We invest in courses, certifications, and mentorship to keep you sharp and growing.'],
-                ['fas fa-laptop-house','Hybrid Flexibility','Enjoy the best of both worlds — productive office days and focused work-from-home days.'],
+                ['fas fa-laptop-house','Hybrid Flexibility','Get both: productive office days and focused work-from-home days.'],
                 ['fas fa-hand-holding-dollar','Competitive Pay','Performance-based bonuses on top of a competitive base salary and annual increments.'],
                 ['fas fa-users-gear','Great Teammates','Work alongside driven, friendly professionals who push each other to do better work.'],
                 ['fas fa-star','Recognition Culture','Your achievements are celebrated — not ignored. High performers are rewarded.'],
@@ -189,8 +189,8 @@
 @endsection
 
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Complete Branding That Builds Recognition and Trust') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'Branding is the process of creating a distinct identity for a business through visual, verbal, and strategic elements.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'We design cohesive brand assets including logos, color systems, typography, and guidelines. We ensure consistency across all platforms to build recognition and trust.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para3', 'We deliver complete branding solutions that strengthen perception, credibility, and long-term brand value.') }}</p>
@@ -86,8 +86,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

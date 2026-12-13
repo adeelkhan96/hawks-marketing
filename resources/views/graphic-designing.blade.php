@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Graphic Design That Communicates and Converts') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'Graphic designing is the process of creating visual content to communicate information and ideas effectively.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'We develop and maintain consistent brand identities across all digital and print platforms.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para3', 'We deliver professional and cohesive designs that strengthen brand recognition and trust.') }}</p>
@@ -86,8 +86,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 

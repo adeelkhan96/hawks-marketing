@@ -5,6 +5,7 @@ deployment:
     - export PUB=/home/thehawks/public_html
     - /bin/cp $REPO/public/index.php $PUB/index.php
     - /bin/cp $REPO/public/.htaccess $PUB/.htaccess
+    - /bin/cp $REPO/public/robots.txt $PUB/robots.txt
     - /bin/cp -r $REPO/public/assets/. $PUB/assets/
     - /bin/cp -r $REPO/public/vendor/. $PUB/vendor/
     - /bin/mkdir -p $PUB/assets/images/banners

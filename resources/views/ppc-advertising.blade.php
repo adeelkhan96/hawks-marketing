@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-7">
-          <h3>{{ PC::getValue($p, 'intro', 'heading', 'Pay-Per-Click Advertising That Delivers Real ROI') }}</h3>
+          <h1>{{ PC::getValue($p, 'intro', 'heading', \App\Support\Seo::h1($p)) }}</h1>
           <p>{{ PC::getValue($p, 'intro', 'para1', 'Pay-Per-Click advertising is a performance-driven model where you pay only when users click on your ads.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para2', 'Hawks Marketing design and manage targeted PPC campaigns that maximize conversions while continuously optimizing ad spend.') }}</p>
           <p>{{ PC::getValue($p, 'intro', 'para3', 'Whether you\'re launching a new campaign or improving an existing one, our team builds strategies around your business goals and audience behavior.') }}</p>
@@ -86,8 +86,8 @@
 
 @endsection
 @section('js')
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v=4"></script>
 @endsection
 
