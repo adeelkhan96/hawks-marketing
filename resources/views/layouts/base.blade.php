@@ -13,6 +13,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
+    @if(request()->is('/'))
+    <!-- ChatGPT business listing verification -->
+    <meta name="business-profile-verification" content="Ak7ubs71CE3S9j51VCZ38oZdr4TPkqEc0_Ko2wuIhdY">
+    @endif
+
     @php
         $metaTitle       = trim(strip_tags($__env->yieldContent('meta-title') ?: $__env->yieldContent('title') ?: 'Hawks Marketing'));
         $metaDescription = trim(strip_tags($__env->yieldContent('meta-description') ?: 'Hawks Marketing — A results-driven digital marketing agency offering SEO, social media management, content writing, PPC, and custom web development.'));
